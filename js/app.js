@@ -150,7 +150,8 @@
     </article>`;
   }
   const emptyDemo = p => `${p && p.image ? `<div class="shot"><img src="${p.image.src}" alt="${p.image.alt}"></div>` : ""}
-    <div class="dempty"><span>Try the prototype here, inside the portfolio.</span><button class="btn" id="run">Run prototype</button></div>`;
+    <div class="dempty"><span>Try the prototype here, inside the portfolio.</span><button class="btn" id="run">Run prototype</button></div>
+    ${p && p.demo && p.demo.mobileNote ? `<p class="mnote">${p.demo.mobileNote}</p>` : ""}`;
 
   V.skills = () => `<h1>Skills</h1><p class="lead">Select a skill to see the projects where I used it, with one line on how.</p>
     <table><thead><tr><th style="width:36%">Skill</th><th>Evidence</th><th>Shown in</th></tr></thead><tbody>

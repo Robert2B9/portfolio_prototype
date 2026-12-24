@@ -96,6 +96,8 @@ window.PORTFOLIO = {
       approach: "Paper sketches, then our own design system with light and dark modes, then the prototype.",
       result: "Ongoing.",
       lessons: "TODO",
+      image: { src: "images/ai-planner.jpg", alt: "Screenshot of the AI planner prototype: a month view of December 2026 with coloured entries and an assistant panel on the right." },
+      demo: { src: "demos/ai-planner.html", label: "AI planner prototype, DAT595 group project", mobileNote: "This prototype was made for computer screens, so it is cramped on a phone." },
       skills: [
         ["ai-proto", "Did all the prompting for the prototype, based on group discussions"],
         ["dsys", "Built our group's design system into the prototype, in light and dark mode"],
