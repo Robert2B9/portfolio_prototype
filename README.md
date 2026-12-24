@@ -1,0 +1,15 @@
+# Portfolio prototype
+
+Clickable prototype of Robert Sahlqvist's design portfolio, made for the Graphical Interfaces course (MSc Interaction Design and Technology, Chalmers). The portfolio is presented as a single-window file explorer.
+
+Built with AI assistance from Robert's wireframes and direction.
+
+## Structure
+
+- `index.html`: the page shell (top bar, sidebar, content pane)
+- `css/style.css`: all styling, including the mobile layout
+- `js/content.js`: all content and the links between skills, projects and education
+- `js/app.js`: builds each view from the content and handles navigation
+- `images/`, `demos/`: pictures and the Notice TuVe prototype (group Milky Way)
+
+Static site, no build step. Hosted with GitHub Pages.

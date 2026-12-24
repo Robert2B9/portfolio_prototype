@@ -1,0 +1,348 @@
+/*
+  content.js: every fact shown in the portfolio lives here, and nowhere else.
+
+  Source: 04-content-bank.md (approved by Robert, 23 Dec 2026).
+  Rule: never add a fact that is not in 04. Anything unknown is written as
+  the string "TODO", which the page shows as a grey TODO mark.
+
+  Requirement D (connected story) is defined by the `skills` arrays on each
+  project: [skillId, "How I used it" line]. The Skills page, the skill filter
+  and the skill tags are all generated from these, so links always match.
+
+  This is a plain script that sets one global object, instead of a .json file,
+  because browsers refuse to load .json from a file opened straight off disk.
+*/
+window.PORTFOLIO = {
+
+  person: {
+    name: "Robert Sahlqvist",
+    tagline: "MSc in Software Engineering and Technology from Chalmers (2024), now studying for an MSc in Interaction Design and Technology at Chalmers. Based in Gothenburg.",
+    overview: "TODO",
+    photo: null
+  },
+
+  /* Contact details are stored scrambled (reversed, then base64) so that bots
+     scanning the public repo for emails and phone numbers don't find them.
+     app.js puts them together only when someone opens Contact me. */
+  contact: {
+    emailEnc: "bW9jLmxpYW10b2hAdHNpdnFsaGFzLnRyZWJvcg==",
+    phoneEnc: "NDAgOTcgODQ4IDM3IDY0Kw==",
+    telEnc: "NDA5Nzg0ODM3NjQr",
+    linkedin: "https://www.linkedin.com/in/robert-sahlqvist-789501227/",
+    github: "https://github.com/Robert2B9"
+  },
+
+  /* Skill catalogue. `extra` = evidence outside Projects (shown on the Skills page). */
+  skillList: [
+    ["ai-proto", "AI-assisted prototyping"],
+    ["feasibility", "Requirements and feasibility"],
+    ["dsys", "Design systems"],
+    ["wireframing", "Wireframing"],
+    ["ia", "Information architecture"],
+    ["latex", "LaTeX"],
+    ["csharp", "C# / .NET MAUI, MVVM"],
+    ["ai-int", "AI integration"],
+    ["java", "Java"],
+    ["python", "Python"],
+    ["testing", "Software testing"],
+    ["research", "Research and analysis"],
+    ["dataviz", "Data visualisation"],
+    ["detail", "Attention to detail"],
+    ["proofreading", "Proofreading"],
+    ["organising", "Organising"],
+    ["mentoring", "Mentoring"],
+    ["printing", "3D printing / parametric modelling", { extra: [["3D printing (Personal)", "i-printing", "TODO"]] }],
+    ["intl", "Working in international teams"],
+    ["teamwork", "Teamwork in groups of 4 to 6"]
+  ],
+
+  projects: [
+    {
+      id: "notice-tuve", name: "Notice TuVe", type: "School", year: "2026", team: "4, international",
+      role: "Built the interactive prototype",
+      overview: "A location-based digital noticeboard at Tuve Torg, made to bring Tuve residents closer. Social Gothenburg course, group Milky Way: Jia Wei Chow, Mercy Kramlich, Lisa Wadenbrant and me.",
+      part: "I built the interactive prototype, using AI tools. I was critical of the posting machine and paper scanner in our early concept from the start, and during planning the whole group agreed to drop them.",
+      approach: "The group made paper prototypes and a Figma prototype and tested them with Tuve residents. I then built the interactive prototype of the MVP.",
+      result: "In the group's usability test, 8 Tuve residents gave a SUS score of 76.56.",
+      lessons: "Raising a practical concern early is worth it, even if the group only gets there later.",
+      image: { src: "images/notice-tuve.jpg", alt: "Screenshot of the Notice TuVe prototype: a cork noticeboard with pinned event notices, category buttons and an idea box." },
+      demo: { src: "demos/notice-tuve.html", label: "Notice TuVe interactive prototype of the MVP, group Milky Way" },
+      skills: [
+        ["ai-proto", "Built the interactive prototype with AI tools"],
+        ["feasibility", "Questioned the posting machine and scanner early; the group later dropped them"],
+        ["intl", "International team of 4"],
+        ["teamwork", "Team of 4"]
+      ]
+    },
+    {
+      id: "ar-glasses", name: "AR glasses concept", type: "School", year: "2026", team: "4, international",
+      role: "Helped with the LaTeX for the report",
+      overview: "An AR glasses concept for autistic young adults. Interaction design methodology course.",
+      part: "I helped with the LaTeX for the report, in the ACM format, using AI tools.",
+      approach: "The group prototyped the concept as a paper sketch, a Figma UI, a cardboard mockup and a 3D-printed frame.",
+      result: "TODO",
+      lessons: "TODO",
+      skills: [
+        ["latex", "Helped set up the report in the ACM format"],
+        ["intl", "International team of 4"],
+        ["teamwork", "Team of 4"]
+      ]
+    },
+    {
+      id: "ai-planner", name: "AI planner (DAT595)", type: "School", year: "2026", team: "4, international",
+      role: "Did all the prompting for the prototype",
+      overview: "An AI-based planner and calendar desktop app. DAT595 course, ongoing.",
+      part: "I did all the prompting for the prototype, while we discussed as a group what to change. I built our group's design system into the prototype, in light and dark mode.",
+      approach: "Paper sketches, then our own design system with light and dark modes, then the prototype.",
+      result: "Ongoing.",
+      lessons: "TODO",
+      skills: [
+        ["ai-proto", "Did all the prompting for the prototype, based on group discussions"],
+        ["dsys", "Built our group's design system into the prototype, in light and dark mode"],
+        ["intl", "International team of 4"],
+        ["teamwork", "Team of 4"]
+      ]
+    },
+    {
+      id: "recipe-app", name: "Recipe app (hackathon)", type: "Personal", year: "2026", team: "Solo",
+      role: "Built all the code",
+      overview: "A step-by-step cooking app with a timer for each step and AI recipe suggestions from Gemini, built at a hackathon.",
+      part: "I wrote all the code.",
+      approach: "C# with .NET MAUI and the MVVM pattern. I later refactored it into a separate domain library.",
+      result: "The presentation went well.",
+      lessons: "TODO",
+      skills: [
+        ["csharp", "Wrote all the code for a step-by-step cooking app with timers"],
+        ["ai-int", "Added recipe suggestions using Gemini"]
+      ]
+    },
+    {
+      id: "llm-thesis", name: "Master's thesis: LLM integration patterns", type: "School", year: "2024", team: "2, international",
+      role: "Documented the projects",
+      overview: "Master's thesis \"Exploring Patterns in LLM Integration\", with S. Ganesh, supervised by Dr. Robert Feldt.",
+      part: "I documented the projects and contacted developers for a few informal interviews over Discord.",
+      approach: "We reviewed 15 open-source LLM projects and analysed 9 of them. It was an academic investigation; nothing was implemented.",
+      result: "A catalogue of 12 design patterns in Gang-of-Four format, published by Chalmers.",
+      lessons: "TODO",
+      link: { label: "Read the thesis (Chalmers Open Digital Repository)", href: "https://odr.chalmers.se/items/937e2040-cd9a-4798-9d33-52a815d482bd" },
+      skills: [
+        ["research", "Documented open-source projects for a catalogue of 12 design patterns"],
+        ["intl", "International team of 2"]
+      ]
+    },
+    {
+      id: "megagame", name: "Bachelor's thesis: classroom megagame", type: "School", year: "2022", team: "6",
+      role: "Java backend",
+      overview: "Bachelor's thesis: A Classroom Compatible Megagame.",
+      part: "I worked on the Java backend and implemented a polymorphic class hierarchy for solar systems.",
+      approach: "A Java backend that used Spring to a modest degree.",
+      result: "TODO",
+      lessons: "TODO",
+      skills: [
+        ["java", "Wrote the class hierarchy for solar systems in the backend"],
+        ["teamwork", "Team of 6"]
+      ]
+    },
+    {
+      id: "vasttrafik", name: "Home Assistant Västtrafik plugin", type: "School", year: "2023", team: "6",
+      role: "Built the trip functionality",
+      overview: "A Västtrafik plugin for Home Assistant, written in Python. Software Evolution Project course.",
+      part: "I built the trip functionality, cleaned up the Västtrafik trip output and prototyped some of the UI.",
+      approach: "Python, as a plugin for Home Assistant.",
+      result: "TODO",
+      lessons: "TODO",
+      skills: [
+        ["python", "Built the trip functionality and cleaned up the trip data"],
+        ["teamwork", "Team of 6"]
+      ]
+    },
+    {
+      id: "dat321", name: "Quality assurance and testing (DAT321)", type: "School", year: "2022", team: "Individual and 4",
+      role: "SonarQube analysis, mutation testing report",
+      overview: "Quality assurance and testing course.",
+      part: "On my own, I analysed Flask, Scrapy and Tornado with SonarQube. In a group of four, I wrote parts Q2 and Q3 of a report on PIT mutation testing of Apache Commons CLI.",
+      approach: "Static analysis with SonarQube and mutation testing with PIT.",
+      result: "TODO",
+      lessons: "TODO",
+      skills: [
+        ["testing", "Analysed three projects with SonarQube and wrote two parts of the mutation testing report"],
+        ["teamwork", "Group of 4"]
+      ]
+    },
+    {
+      id: "agile", name: "Agile software project", type: "School", year: "2021", team: "About 5",
+      role: "Built and tested the data visualisation",
+      overview: "An agile software project for a real client, a stockbroker firm.",
+      part: "I built and tested the visualisation that turned data into charts.",
+      approach: "TODO",
+      result: "The team did not deliver anything very useful to the client. I include the project anyway, because it is part of the full picture.",
+      lessons: "I like this type of work and would take the same part again.",
+      skills: [
+        ["dataviz", "Built and tested the charts that visualised the data"]
+      ]
+    },
+    {
+      id: "songbook", name: "Choir songbooks (Gröna boken 3)", type: "Association", year: "2020", team: "5 editors",
+      role: "Responsible for all sheet music",
+      overview: "Sheet music for the Chalmers men's choir songbooks. Gröna boken 3 has 150 songs on 368 pages.",
+      part: "The sheet music had barely moved in years and nobody else was willing to take it on, so I did. I transcribed about two thirds of the songs in Sibelius, standardised all of them and applied the proofreading corrections. I finished it in a few months.",
+      approach: "Transcription and standardisation in Sibelius.",
+      result: "Published, and listed in Libris with me as an editor.",
+      lessons: "TODO",
+      skills: [
+        ["detail", "Transcribed about two thirds of 150 songs and standardised all of them"],
+        ["proofreading", "Applied the proofreading corrections to the sheet music"]
+      ]
+    },
+    {
+      id: "tour", name: "Choir tour committee", type: "Association", year: "2023", team: "3",
+      role: "Accommodation and travel",
+      overview: "The committee for the men's choir's yearly trip abroad.",
+      part: "I found accommodation and booked train and plane tickets.",
+      approach: "TODO",
+      result: "TODO",
+      lessons: "TODO",
+      skills: [
+        ["organising", "Found accommodation and booked trains and flights"]
+      ]
+    },
+    {
+      id: "phadder", name: "Phadder (student mentor)", type: "Association", year: "2023", team: "TODO",
+      role: "Student mentor",
+      overview: "Student mentor for new students on the IT programme during the introduction weeks.",
+      part: "Our group was responsible for 8 to 10 new students. I showed them where to go and helped them understand university life.",
+      approach: "TODO",
+      result: "TODO",
+      lessons: "TODO",
+      skills: [
+        ["mentoring", "Helped 8 to 10 new students find their way in their first weeks"]
+      ]
+    },
+    {
+      id: "portfolio", name: "This portfolio", type: "School", year: "2026", team: "Solo",
+      role: "Everything",
+      overview: "This portfolio, for the Graphical Interfaces course.",
+      part: "I chose the file explorer theme, decided the structure and drew the first wireframes in draw.io.",
+      approach: "The clickable wireframe and this prototype were built with AI assistance, from my wireframes and direction.",
+      result: "In progress.",
+      lessons: "TODO",
+      skills: [
+        ["wireframing", "Drew the first wireframes in draw.io"],
+        ["ia", "Decided the five main places and how skills link to projects"]
+      ]
+    }
+  ],
+
+  /* Education. Skill chips: [skillId or "", label]. "" = no linked project, shown as grey text. */
+  education: [
+    {
+      name: "MSc Interaction Design and Technology", where: "Chalmers", when: "Aug 2026 to present",
+      skills: [["", "Interaction design methods"], ["ai-proto", "AI-assisted prototyping"], ["wireframing", "Wireframing"], ["ia", "Information architecture"], ["", "Graphical interfaces"], ["", "Computer graphics"]]
+    },
+    {
+      name: "Civilingenjör, Information Technology; MSc Software Engineering and Technology (300 credits)", where: "Chalmers", when: "Autumn 2019 to May 2024 (degree dated 31 July 2024)",
+      note: "Top grade (5) in Software engineering principles for complex systems, and in Professional development for engineers and English.",
+      skills: [["java", "Java"], ["csharp", "C#"], ["python", "Python"], ["", "Software engineering principles"], ["testing", "Software testing"], ["", "Requirements engineering"], ["", "Security"], ["", "Project management"], ["", "Scrum"]]
+    },
+    {
+      name: "Foundation year (basår)", where: "Chalmers", when: "2018 to 2019",
+      note: "Mostly, it gave me friends.",
+      skills: "TODO"
+    },
+    {
+      name: "Chemical engineering, bachelor's programme (left after 1 year)", where: "Chalmers", when: "2017 to 2018",
+      note: "About 33 credits of chemistry were later counted towards my MSc.",
+      skills: [["", "Organic, inorganic and physical chemistry"], ["", "Laboratory work"]]
+    }
+  ],
+
+  /* Experience: [what, type, when, related links [[label, route]]] */
+  experience: [
+    ["Grounds assistant, HSB Brf Ängen", "Summer job", "Summers 2017 and 2018", "Weeding and mowing", []],
+    ["Kitchen helper, Gunnebo slott och trädgårdar", "Summer job", "Summer 2016", "Food prep, bread and dishes", []],
+    ["Phadder (student mentor), IT programme", "Association", "2023", "", [["Phadder", "p-phadder"]]],
+    ["Chalmers men's choir", "Association", "Since 2017", "", [["Songbooks", "p-songbook"], ["Tour committee", "p-tour"]]],
+    ["Chalmers chamber choir", "Association", "Since September 2025", "", []]
+  ],
+
+  /* Personal: interest folders. Leaf folders without `photos` show placeholders. */
+  interests: [
+    { id: "plants", name: "Plants", text: "I grow plants in raised beds." },
+    {
+      id: "printing", name: "3D printing",
+      text: "Parametric modelling in OpenSCAD and 3D printing. Each project has its own folder with renders and photos.",
+      children: [
+        { id: "print-example", name: "Example project (placeholder)", text: "Placeholder until the 3D printing projects are added.", photos: [1, 2, 3].map(i => ({ kind: "Render", caption: "Progress step " + i + ". Placeholder." })) }
+      ]
+    },
+    {
+      id: "crafts", name: "Handcrafted items",
+      text: "Woodworking, metalwork and antique restoration. I am a member of the T-RAX workshop at Chalmers. Each project has its own folder with progress photos.",
+      children: [
+        { id: "small-hammer", name: "Small cross peen hammer", text: "Making a new wooden handle for a hammer.",
+          photos: [{ kind: "Photo", src: "images/hammer-handle-1.jpg", caption: "The handle blank marked out in pencil, next to the hammer." }] },
+        { id: "big-hammer", name: "Big cross peen hammer", text: "Making a new wooden handle for a hammer.",
+          photos: [{ kind: "Photo", src: "images/hammer-handle-2.jpg", caption: "The new handle fitted to the hammer head." }] },
+        { id: "axe-handle", name: "Axe handle", text: "Making a new wooden handle for an axe.",
+          photos: [
+            { kind: "Photo", src: "images/axe-handle-1.jpg", caption: "Shaping the handle with a drawknife." },
+            { kind: "Photo", src: "images/axe-handle-2.jpg", caption: "Refining the shape with a spokeshave." },
+            { kind: "Photo", src: "images/axe-handle-3.jpg", caption: "The axe head fitted on the new handle, with the wedge driven in." }
+          ] }
+      ]
+    },
+    {
+      id: "choir", name: "Choir",
+      text: "I sing in the Chalmers men's choir (since 2017) and the Chalmers chamber choir (since September 2025). I also arrange music for SATB choir. Each arrangement has its own folder with the score and a MIDI file.",
+      children: [
+        { id: "arr-1", name: "Arrangement 1 (placeholder)", arrangement: true, text: "Placeholder until the score and MIDI files are added." }
+      ]
+    },
+    { id: "godot", name: "Godot", text: "I am teaching myself the Godot game engine." },
+    { id: "writing", name: "Fiction writing", text: "I write fiction and build an invented world." }
+  ],
+
+  /* Personal documents. Each block: { h: heading, p: [paragraphs], links: [[label, route]] } */
+  documents: [
+    {
+      id: "from", name: "Where I'm from",
+      blocks: [
+        { p: ["I was born and raised in Mölndal, and I now live in Gothenburg."] },
+        { h: "Languages", p: ["Swedish is my native language, and my English is at full professional level. I studied German and Japanese at school, but I don't speak either of them conversationally."] }
+      ]
+    },
+    {
+      id: "values", name: "What I value",
+      blocks: [
+        { h: "Completion", p: ["When something needs doing, I see it through. The sheet music for the Chalmers men's choir songbooks had barely moved in years and nobody else was willing to take it on. I did, and finished it in a few months.", "When I do coding tests for job applications, I set everything else aside until they are done."], links: [["Choir songbooks", "p-songbook"]] },
+        { h: "Efficiency", p: ["I would rather finish a job properly once than let it drag on. The songbook work is my clearest example: stalled for years, then done in a few months."], links: [["Choir songbooks", "p-songbook"]] },
+        { h: "Honesty", p: ["I don't like lying, and I want to be upfront about any detail people may need to know, even if it would make my position weaker.", "That is why the agile software project is in this portfolio even though our team did not deliver anything very useful, and why any project I recreate as a web demo will say that it is a web recreation made with AI assistance. In teams, it means owning my mistakes."], links: [["Agile software project", "p-agile"], ["How I work in a team", "d-team"]] },
+        { h: "A decision a value guided", p: ["Taking on the songbook sheet music when nobody else would. That was completion."], links: [["Choir songbooks", "p-songbook"]] }
+      ]
+    },
+    {
+      id: "team", name: "How I work in a team",
+      blocks: [
+        { p: ["I take on what I'm best at, or what the group needs from me. I'm a better proofreader than writer, and I'm often the one who works with AI tools: I built the interactive prototype for Notice TuVe, helped with the LaTeX for the AR glasses report, and did all the prompting for the AI planner prototype while we discussed as a group what to change."], links: [["Notice TuVe", "p-notice-tuve"], ["AR glasses concept", "p-ar-glasses"], ["AI planner", "p-ai-planner"]] },
+        { p: ["Disagreements in my teams have been rare and friendly. When there has been friction, it was usually because I had missed something. I owned it and made sure it didn't happen again."] },
+        { p: ["When I take on a task, people can count on it getting done."], links: [["Choir songbooks", "p-songbook"]] }
+      ]
+    },
+    {
+      id: "intl", name: "International and interdisciplinary experience",
+      blocks: [
+        { p: ["Most of my project teams during both master's programmes have been international, including my master's thesis. In my current programme I work with people from design as well as computer science. I'm often the one who asks what an idea needs in order to work, what it would cost to build, and which requirements it has to meet."], links: [["Master's thesis", "p-llm-thesis"], ["AR glasses concept", "p-ar-glasses"], ["AI planner", "p-ai-planner"]] },
+        { p: ["In Notice TuVe, our early concept included a posting machine and a paper scanner. I was critical of them from the start, and during planning the whole group agreed to drop them. It taught me that raising a practical concern early is worth it, even if the group only gets there later."], links: [["Notice TuVe", "p-notice-tuve"]] },
+        { p: ["I'm happy to be working with people again."] }
+      ]
+    },
+    {
+      id: "ambitions", name: "Ambitions",
+      blocks: [
+        { p: ["I want to work in a team that builds software people actually use. I have a master's degree in software engineering and am studying for a second one in interaction design, so I can contribute to both how something works and how it is to use. I'm open to different roles, from development and testing to interaction design, and I'm willing to relocate."], links: [["Education", "education"]] },
+        { p: ["In five years, I want to have a steady place in a team I enjoy working with, and to be someone who helps turn ideas into things that can be built."], links: [["Notice TuVe", "p-notice-tuve"]] },
+        { p: ["Right now I'm learning more web development. After this course, I'll rebuild this portfolio as a full website."], links: [["This portfolio", "p-portfolio"]] }
+      ]
+    }
+  ]
+};

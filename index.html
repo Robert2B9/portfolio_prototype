@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" data-pal="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Robert Sahlqvist, portfolio</title>
+<meta name="description" content="Design portfolio of Robert Sahlqvist: projects, skills, education and personal story, presented as a file explorer.">
+<script>
+  /* Apply the saved light/dark choice before the page draws, so it never flashes. */
+  try { var p = localStorage.getItem("pal"); if (p) document.documentElement.dataset.pal = p; } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#pane">Skip to content</a>
+<div class="win" id="win">
+  <header class="bar">
+    <button class="ic" id="back" aria-label="Back" title="Back"></button>
+    <nav class="addr" id="addr" aria-label="You are here"></nav>
+    <button class="ic" id="mode" aria-label="Switch to light mode" title="Switch to light mode"></button>
+    <button class="cta" id="cbtn" aria-expanded="false" aria-controls="pop">Contact<span class="long"> me</span></button>
+    <div class="pop" id="pop" hidden role="dialog" aria-label="Contact details"></div>
+  </header>
+  <div class="main">
+    <nav class="side" id="nav" aria-label="Main"></nav>
+    <main class="pane" id="pane" tabindex="-1"></main>
+  </div>
+</div>
+<dialog class="viewer" id="viewer" aria-label="Photo viewer"></dialog>
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
