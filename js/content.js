@@ -327,6 +327,7 @@ public void Previous()
         { id: "can-box", name: "Can box with hidden locks",
           text: "A carrying box for six 33 cl cans, with two locks built into the front. There is also a version for four cans. The click switch inside the locks is not my design: it is a fidget toy by kriswillcode. The original model has about 220,000 triangles and crashed OpenSCAD, so Claude rebuilt it as a lighter model, under my direction and to my requirements.",
           link: { label: "The original switch by kriswillcode (Printables)", href: "https://www.printables.com/model/883531-print-in-place-fidget-toggle-switch" },
+          turn: { dir: "images/turn/can-box", start: 3, alt: "3D model of the can box, open, with six compartments" },
           photos: [
             { kind: "Render", src: "images/can-box-1.jpg", caption: "Closed and locked. Only the two knobs show; pushing them outwards, towards the open padlocks, unlocks the lid." },
             { kind: "Render", src: "images/can-box-2.jpg", caption: "Open. The round grooves beside the cans leave room for your fingers when you lift one out." },
@@ -334,12 +335,14 @@ public void Previous()
           ] },
         { id: "glue-box", name: "Box for a tube of superglue",
           text: "A small box with a sliding lid and no screws or other hardware.",
+          turn: { dir: "images/turn/glue-box", start: 3, alt: "3D model of the glue box with its sliding lid half open" },
           photos: [
             { kind: "Render", src: "images/glue-box-1.jpg", caption: "Closed. A springy finger in the lid clicks into place, so the lid stays shut." },
             { kind: "Render", src: "images/glue-box-2.jpg", caption: "Half open. The lid slides in grooves along the side walls." }
           ] },
         { id: "rimfire-box", name: "Box for .22 LR cartridges",
           text: "A storage box for .22 LR, the small calibre used by everyone from youth shooters to Olympic biathletes. I shot air rifle and .22 LR rifle myself in my early teens. The box holds 50 cartridges, and a sliding plate uncovers one row of five at a time.",
+          turn: { dir: "images/turn/rimfire-box", start: 3, alt: "3D model of the .22 LR box, open, with the plate pulled out three rows" },
           photos: [
             { kind: "Render", src: "images/rimfire-box-1.jpg", caption: "Open, with the plate pulled out three rows. It clicks at each row, and the notches along the edge show how many rows are open." },
             { kind: "Render", src: "images/rimfire-box-2.jpg", caption: "Closed. A tab on the lid blocks the plate, so it can't slide out while the box is shut." }

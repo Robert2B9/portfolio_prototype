@@ -146,7 +146,9 @@
       + (skf.size ? `<button class="lnk" id="skclear">Clear all</button>` : "");
     $("#skb").innerHTML = `Skills${skf.size ? " (" + skf.size + ")" : ""} ${I.down}`;
     $("#cnt").textContent = `${shown().length} of ${D.projects.length} items`;
-    $("#split").innerHTML = `<div>${projectRows()}</div>${previewHTML(false)}`;
+    $("#split").innerHTML = `<div>${projectRows()}</div>
+      <div class="splitter" tabindex="0" role="separator" aria-orientation="vertical" aria-label="Resize the preview pane" title="Drag to resize. Double-click for wide or normal."><i></i></div>${previewHTML(false)}`;
+    splitter($("#split"));
     document.querySelectorAll(".skp input").forEach(c => c.checked = skf.has(c.value));
   }
 
@@ -215,7 +217,11 @@
     gallery = real ? x.photos : Array.from({ length: 6 }, (_, i) => ({ caption: `Photo ${i + 1}. Placeholder until photos are added.` }));
     const render = real && gallery.every(p => p.kind === "Render");
     const link = x.link ? `<p><a href="${x.link.href}" target="_blank" rel="noopener">${x.link.label}</a> ${I.link}</p>` : "";
-    return `<h1>${x.name}</h1><p>${x.text}</p>${link}${real ? `<p class="lead">${render ? "Pictures of the 3D model." : "Pictures in the order they were taken."} Select one to view it larger.</p>` : `<p class="todo">Photos to be added.</p>`}
+    const turn = x.turn ? `<div class="turnbox"><div class="turn" id="turn" tabindex="0" role="slider" aria-label="Turn the 3D model" aria-valuemin="0" aria-valuemax="350"
+        aria-valuenow="${x.turn.start * 10}" aria-valuetext="Turned ${x.turn.start * 10} degrees" data-dir="${x.turn.dir}" data-start="${x.turn.start}">
+        <img src="${x.turn.dir}/${String(x.turn.start).padStart(2, "0")}.jpg" alt="${x.turn.alt}" width="960" height="600" draggable="false"><span class="hint">Drag to turn</span></div>
+      <div class="turnctl"><button class="btn" data-turn="1">${I.back} Turn left</button><button class="btn" data-turn="-1">Turn right ${I.right}</button></div></div>` : "";
+    return `<h1>${x.name}</h1><p>${x.text}</p>${link}${turn}${real ? `<p class="lead">${render ? (x.turn ? "Still pictures of the 3D model." : "Pictures of the 3D model.") : "Pictures in the order they were taken."} Select one to view it larger.</p>` : `<p class="todo">Photos to be added.</p>`}
       <div class="grid">${gallery.map((p, i) => `<button class="tile" data-ph="${i}">
         <div class="pic">${p.src ? `<img src="${p.src}" alt="">` : I.photo}</div>
         <small>${real ? `${render ? "View" : "Step"} ${i + 1} <i>${p.kind || ""}</i>` : `Photo ${i + 1}`}</small></button>`).join("")}</div>`;
@@ -234,11 +240,12 @@
   const folderView = x => `<h1>${x.name}</h1><p>${x.text}</p>
     <table><thead><tr><th style="width:55%">Name</th><th>Type</th><th>Items</th></tr></thead><tbody>
     ${x.children.map(k => `<tr class="row" tabindex="0" data-go="c-${k.id}"><td class="c-name"><span class="nm">${I.folder}${k.name}</span><span class="chev">${I.right}</span></td><td class="c-meta">Folder</td>
-      <td class="c-last">${k.arrangement ? "2 files" : k.photos.length + (k.photos.length === 1 ? " picture" : " pictures")}</td></tr>`).join("")}</tbody></table>`;
+      <td class="c-last">${k.arrangement ? "2 files" : (k.turn ? "3D model, " : "") + k.photos.length + (k.photos.length === 1 ? " picture" : " pictures")}</td></tr>`).join("")}</tbody></table>`;
 
   /* ---------- Router ---------- */
   function render() {
     if (current !== null) seen[current] = lastScroll;
+    if (viewer.open) viewer.close(); // the browser's Back button while a photo is open
     const r = location.hash.slice(1) || "about";
     const root = ["This portfolio", "about"];
     let sel = r, html, cr;
@@ -269,6 +276,7 @@
     pane.innerHTML = `<div class="view-in">${html}</div>`;
     document.title = (cr[cr.length - 1][0] === D.person.name ? "" : cr[cr.length - 1][0] + " | ") + "Robert Sahlqvist, portfolio";
     if (r === "projects" || (sel === "projects" && !r.startsWith("p-"))) refreshProjects();
+    if ($("#turn")) turntable($("#turn"), pane.querySelectorAll("[data-turn]"));
 
     /* New page: start at the top. Back/forward: return to where the visitor was,
        with keyboard focus on the row they opened. */
@@ -315,12 +323,21 @@
 
   /* ---------- Photo viewer ---------- */
   const viewer = $("#viewer");
-  function showPhoto(i) {
+  let zoom = null;
+  function showPhoto(i, from) {
     const n = gallery.length; gi = (i + n) % n; const p = gallery[gi];
+    const had = viewer.contains(document.activeElement) && document.activeElement.id; // keep the focus on Next while stepping
     viewer.innerHTML = `<div class="vbar"><b>${p.kind ? p.kind + " " : "Photo "}${gi + 1} of ${n}</b>
+      ${p.src ? `<span class="zoom" role="group" aria-label="Zoom"><button class="btn" id="zo" aria-label="Zoom out">−</button><span id="zt" aria-live="polite">100%</span><button class="btn" id="zi" aria-label="Zoom in">+</button></span>` : ""}
       <button class="btn" id="vp">Previous</button><button class="btn" id="vn">Next</button><button class="btn" id="vx">Close</button></div>
-      <div class="vpic">${p.src ? `<img src="${p.src}" alt="${p.caption}">` : I.photo}</div><p class="${p.src ? "" : "todo"}">${p.caption}</p>`;
+      <div class="vpic${from ? (from > 0 ? " from-right" : " from-left") : ""}">${p.src ? `<img src="${p.src}" alt="${p.caption}" draggable="false">` : I.photo}</div><p class="${p.src ? "" : "todo"}">${p.caption}</p>
+      ${p.src ? `<p class="how"><span class="mouse">Scroll or double-click to zoom.${n > 1 ? " Drag sideways for the next photo." : ""}</span><span class="touch">Pinch to zoom.${n > 1 ? " Swipe for the next photo." : ""}</span></p>` : ""}`;
     if (!viewer.open) viewer.showModal();
+    if (had && $("#" + had)) $("#" + had).focus();
+    zoom = p.src ? photoGestures(viewer.querySelector(".vpic"), {
+      step: d => showPhoto(gi + d, d),
+      onZoom: z => { $("#zt").textContent = Math.round(z * 100) + "%"; }
+    }) : null;
   }
   viewer.addEventListener("close", () => { const t = pane.querySelector(`[data-ph="${gi}"]`); if (t) t.focus(); });
 
@@ -361,8 +378,10 @@
       go(g.dataset.go); return;
     }
     const ph = t.closest("[data-ph]"); if (ph) { showPhoto(+ph.dataset.ph); return; }
-    if (t.closest("#vp")) return showPhoto(gi - 1);
-    if (t.closest("#vn")) return showPhoto(gi + 1);
+    if (t.closest("#zi")) return zoom.by(1.5);
+    if (t.closest("#zo")) return zoom.by(1 / 1.5);
+    if (t.closest("#vp")) return showPhoto(gi - 1, -1);
+    if (t.closest("#vn")) return showPhoto(gi + 1, 1);
     if (t.closest("#vx")) return viewer.close();
 
     if (t.closest("#run")) {
@@ -381,8 +400,10 @@
   document.addEventListener("keydown", e => {
     const tr = e.target.closest && e.target.closest("tr.row");
     if (tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); tr.click(); return; }
-    if (viewer.open && e.key === "ArrowLeft") showPhoto(gi - 1);
-    if (viewer.open && e.key === "ArrowRight") showPhoto(gi + 1);
+    if (viewer.open && e.key === "ArrowLeft") showPhoto(gi - 1, -1);
+    if (viewer.open && e.key === "ArrowRight") showPhoto(gi + 1, 1);
+    if (viewer.open && zoom && (e.key === "+" || e.key === "=")) zoom.by(1.5);
+    if (viewer.open && zoom && e.key === "-") zoom.by(1 / 1.5);
     if (e.key === "Escape") {
       const skp = $("#skp"); if (skp && !skp.hidden) { skp.hidden = true; $("#skb").focus(); return; }
       if (!$("#pop").hidden) { closeContact(); $("#cbtn").focus(); }

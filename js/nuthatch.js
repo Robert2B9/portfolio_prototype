@@ -21,7 +21,8 @@ function nuthatch(scroller, perch) {
     if (r <= 1) { last = 0; bird.classList.remove("up"); return; }
     const top = scroller.scrollTop;
     if (Math.abs(top - last) >= 1) bird.classList.toggle("up", top < last);
-    if (top < 1) bird.classList.remove("up");                             // at the top there is only one way to go
+    if (top < 1) bird.classList.remove("up");                             // at either end, face the only way you can go
+    else if (top >= r - 1) bird.classList.add("up");
     last = top;
     const y = Math.max(0, Math.min(1, top / r)) * travel();
     bird.style.setProperty("--y", y + "px");

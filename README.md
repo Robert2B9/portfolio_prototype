@@ -11,6 +11,9 @@ Built with AI assistance from Robert's wireframes and direction.
 - `js/content.js`: all content and the links between skills, projects and education
 - `js/app.js`: builds each view from the content and handles navigation
 - `js/nuthatch.js`: the scrollbar in the content pane, a nuthatch that climbs a pole
+- `js/turntable.js`: turn a 3D model by dragging (36 pictures per model in `images/turn/`)
+- `js/splitter.js`: resize the preview pane on Projects
+- `js/photo-gestures.js`: zoom and swipe in the photo viewer
 - `images/`, `demos/`: pictures and the Notice TuVe prototype (group Milky Way)
 
 Static site, no build step. Hosted with GitHub Pages.
