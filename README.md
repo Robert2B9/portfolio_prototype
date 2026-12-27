@@ -13,3 +13,7 @@ Built with AI assistance from Robert's wireframes and direction.
 - `images/`, `demos/`: pictures and the Notice TuVe prototype (group Milky Way)
 
 Static site, no build step. Hosted with GitHub Pages.
+
+## Credits
+
+Briefcase, wrench, graduation cap and smiley symbols: Phosphor Icons, copyright (c) 2023 Phosphor Icons, MIT licence.

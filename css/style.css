@@ -8,7 +8,7 @@ html[data-pal=dark] {
   --page: #06203f; --win: #0f1f2e; --ink: #eef4f2; --mut: #a9b7c2; --line: #23394d; --ph: #18304a;
   --bar: #003e83; --barink: #ffffff; --addrlink: #a6e6db; --addr: rgba(255,255,255,.1);
   --nav: #1e3a35; --navink: #ffffff; --navsel: rgba(255,255,255,.18); --navhov: rgba(255,255,255,.08);
-  --cta: #f0f0b5; --oncta: #003e83; --link: #a6e6db; --focus: #a6e6db;
+  --fold: #a6e6db; --foldln: none; --cta: #f0f0b5; --oncta: #003e83; --link: #a6e6db; --focus: #a6e6db;
   --chip: #21424a; --sel: #1f3d45; --hov: #162b3b; --head: #eef4f2; --shadow: rgba(0,0,0,.35);
 }
 html[data-pal=light] {
@@ -16,7 +16,7 @@ html[data-pal=light] {
   --page: #f0f0b5; --win: #ffffff; --ink: #17202a; --mut: #56616c; --line: #dfe6e3; --ph: #e8eeec;
   --bar: #003e83; --barink: #ffffff; --addrlink: #a6e6db; --addr: rgba(255,255,255,.12);
   --nav: #9fc2b2; --navink: #0b2a4a; --navsel: rgba(0,62,131,.16); --navhov: rgba(0,62,131,.08);
-  --cta: #f0f0b5; --oncta: #003e83; --link: #003e83; --focus: #003e83;
+  --fold: #ffffff; --foldln: #003e83; --cta: #f0f0b5; --oncta: #003e83; --link: #003e83; --focus: #003e83;
   --chip: #dff4f0; --sel: #e8f2ee; --hov: #f3f8f6; --head: #003e83; --shadow: rgba(0,0,0,.12);
 }
 
@@ -32,6 +32,17 @@ button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 a { color: var(--link); }
 svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Folder icons */
+svg.i.fo { width: 36px; height: 31px; }
+td .nm svg.fo { width: 26px; height: 22px; }
+td .nm svg:not(.fo) { margin: 0 3px; } /* same width as a folder, so names line up */
+.fd { fill: var(--fold); stroke: var(--foldln); stroke-width: 9; }
+.fs { fill: #003e83; stroke: none; }
+.cw { fill: #fff; stroke: #0b1b33; stroke-width: 7; }
+.ck { fill: #0b1b33; stroke: none; }
+.cy { fill: #f2c230; stroke: none; }
+.ct { fill: none; stroke: #0b1b33; stroke-width: 7; }
 
 .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--cta); color: var(--oncta); padding: 8px 14px; border-radius: 8px; font-weight: 600; }
 .skip:focus { top: 12px; }
@@ -216,7 +227,7 @@ img.avatar { object-fit: cover; }
   /* Sidebar becomes a bottom bar within thumb reach */
   .side { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; flex-direction: row; gap: 0; padding: 6px 4px calc(8px + env(safe-area-inset-bottom)); overflow: visible; }
   .side button { flex: 1; flex-direction: column; gap: 2px; padding: 6px 2px; min-height: 56px; font-size: 12px; text-align: center; justify-content: center; }
-  .side button svg { width: 22px; height: 22px; }
+  .side button svg.i.fo { width: 32px; height: 27px; }
   .side .long { display: none; }
   .side .short { display: inline; }
 

@@ -19,11 +19,6 @@
   /* ---------- Icons (inline SVG, same stroke style everywhere) ---------- */
   const svg = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const I = {
-    user: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>'),
-    folder: svg('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
-    skills: svg('<path d="M4 6h1M9 6h11M4 12h1M9 12h11M4 18h1M9 18h11"/>'),
-    school: svg('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/>'),
-    heart: svg('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'),
     file: svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>'),
     photo: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/>'),
     music: svg('<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'),
@@ -35,6 +30,22 @@
     moon: svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'),
     link: svg('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>')
   };
+
+  /* Folder icons: one folder shape, with the place's symbol inside it.
+     Briefcase, wrench, graduation cap and smiley are from Phosphor Icons (MIT licence);
+     the folder with the student cap is drawn for this site. */
+  const FOLD = '<path class="fd" d="M216,72H131.31L104,44.69A15.86,15.86,0,0,0,92.69,40H40A16,16,0,0,0,24,56V200.62A15.4,15.4,0,0,0,39.38,216H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72Z"/>';
+  const folder = inner => `<svg class="i fo" viewBox="16 32 224 192" aria-hidden="true">${FOLD}${inner}</svg>`;
+  Object.assign(I, {
+    folder: folder(""),
+    me: folder('<path class="fs" d="M66 207C66 187 92 177 130 177S194 187 194 207Z"/><path class="fs" d="M101 128H161V138C161 159 148 171 131 171S101 159 101 138Z"/><g transform="translate(48,82) scale(.62)"><path class="cw" d="M66 62C46 44 58 20 90 14C128 5 172 12 190 32C202 46 196 58 189 65Z"/><path class="ck" d="M62 56C98 42 158 42 192 60L189 86C154 70 100 70 67 82Z"/><path class="ck" d="M88 82C112 74 152 76 187 92C176 112 112 114 88 82Z"/><circle class="cy" cx="132" cy="58" r="10"/><path class="ct" d="M66 68L50 102"/><path class="ck" d="M42 98H58L64 146H34Z"/></g>'),
+    projects: folder('<g class="fs" transform="translate(64,78) scale(.5)"><path d="M152,112a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h32A8,8,0,0,1,152,112Zm80-40V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56H80V48a24,24,0,0,1,24-24h48a24,24,0,0,1,24,24v8h40A16,16,0,0,1,232,72ZM96,56h64V48a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8Zm120,57.61V72H40v41.61A184,184,0,0,0,128,136,184,184,0,0,0,216,113.61Z"/></g>'),
+    skills: folder('<g class="fs" transform="translate(64,78) scale(.5)"><path d="M232,96a72,72,0,0,1-100.94,66L79,222.22c-.12.14-.26.29-.39.42a32,32,0,0,1-45.26-45.26c.14-.13.28-.27.43-.39L94,124.94a72.07,72.07,0,0,1,83.54-98.78,8,8,0,0,1,3.93,13.19L144,80l5.66,26.35L176,112l40.65-37.52a8,8,0,0,1,13.19,3.93A72.6,72.6,0,0,1,232,96Z"/></g>'),
+    education: folder('<g transform="translate(24,82) scale(.82)"><path class="cw" d="M66 62C46 44 58 20 90 14C128 5 172 12 190 32C202 46 196 58 189 65Z"/><path class="ck" d="M62 56C98 42 158 42 192 60L189 86C154 70 100 70 67 82Z"/><path class="ck" d="M88 82C112 74 152 76 187 92C176 112 112 114 88 82Z"/><circle class="cy" cx="132" cy="58" r="10"/><path class="ct" d="M66 68L50 102"/><path class="ck" d="M42 98H58L64 146H34Z"/></g>'),
+    /* International alternative for "education": swap the two if the user test shows the cap is not understood. */
+    educationGrad: folder('<g class="fs" transform="translate(64,78) scale(.5)"><path d="M176,207.24a119,119,0,0,0,16-7.73V240a8,8,0,0,1-16,0Zm11.76-88.43-56-29.87a8,8,0,0,0-7.52,14.12L171,128l17-9.06Zm64-29.87-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V130.67L171,128l-43,22.93L43.83,106l0,0L25,96,128,41.07,231,96l-18.78,10-.06,0L188,118.94a8,8,0,0,1,4,6.93v73.64a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12Z"/></g>'),
+    personal: folder('<g class="fs" transform="translate(64,78) scale(.5)"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM92,96a12,12,0,1,1-12,12A12,12,0,0,1,92,96Zm82.92,60c-10.29,17.79-27.39,28-46.92,28s-36.63-10.2-46.92-28a8,8,0,1,1,13.84-8c7.47,12.91,19.21,20,33.08,20s25.61-7.1,33.08-20a8,8,0,1,1,13.84,8ZM164,120a12,12,0,1,1,12-12A12,12,0,0,1,164,120Z"/></g>')
+  });
 
   /* ---------- Helpers ---------- */
   const T = v => v === "TODO" || v == null ? '<span class="todo">TODO</span>' : v;
@@ -50,11 +61,11 @@
     ? `<p class="see">See: ${links.map(([l, r]) => `<button class="lnk" data-go="${r}">${l}</button>`).join("")}</p>` : "";
 
   const NAV = [
-    ["about", I.user, "Robert Sahlqvist", "About"],
-    ["projects", I.folder, "Projects", "Projects"],
+    ["about", I.me, "Robert Sahlqvist", "About"],
+    ["projects", I.projects, "Projects", "Projects"],
     ["skills", I.skills, "Skills", "Skills"],
-    ["background", I.school, "Education and experience", "Education"],
-    ["personal", I.heart, "Personal", "Personal"]
+    ["background", I.education, "Education and experience", "Education"],
+    ["personal", I.personal, "Personal", "Personal"]
   ];
   nav.innerHTML = NAV.map(([k, ic, long, short]) =>
     `<button data-go="${k}">${ic}<span class="long">${long}</span><span class="short">${short}</span></button>`).join("");
@@ -160,7 +171,7 @@
     ${D.skillList.map(([k, n]) => {
       const u = uses(k), x = SX[k], go = u.length ? `data-sk="${k}"` : `data-go="${x[0] && x[0][1]}"`;
       const names = u.map(p => p.name).concat(x.map(e => e[0])).join(", ");
-      return `<tr class="row" tabindex="0" ${go}><td class="c-name"><span class="nm">${I.skills}${n}</span><span class="chev">${I.right}</span></td>
+      return `<tr class="row" tabindex="0" ${go}><td class="c-name"><span class="nm">${I.folder}${n}</span><span class="chev">${I.right}</span></td>
         <td data-label="Evidence">${u.length + x.length}</td><td class="c-last">${names}</td></tr>`;
     }).join("")}</tbody></table>`;
 
