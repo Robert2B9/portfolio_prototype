@@ -42,6 +42,8 @@
   const SX = Object.fromEntries(D.skillList.map(([k, , o]) => [k, (o && o.extra) || []]));
   const uses = k => D.projects.filter(p => p.skills.some(s => s[0] === k));
   const proj = id => D.projects.find(p => p.id === id);
+  /* Optional README section: left out completely while its text is still "TODO". */
+  const opt = (h, v) => v && v !== "TODO" ? `<h2>${h}</h2><p>${v}</p>` : "";
   const meta = (l, v) => `<div><b>${l}</b>${T(v)}</div>`;
   const tagBtn = k => `<button class="tag" data-sk="${k}">${SN[k]}</button>`;
   const seeLinks = links => links && links.length
@@ -76,7 +78,7 @@
   const V = {};
 
   V.about = () => `<div class="prof">
-    <div class="avatar" role="img" aria-label="Photo placeholder"><div>${I.photo}Photo placeholder</div></div>
+    ${D.person.photo ? `<img class="avatar" src="${D.person.photo.src}" alt="${D.person.photo.alt}" width="170" height="170">` : `<div class="avatar" role="img" aria-label="Photo placeholder"><div>${I.photo}Photo placeholder</div></div>`}
     <div><h1>${D.person.name}</h1><p>${D.person.tagline}</p><p>${T(D.person.overview)}</p>
     <p style="margin-top:20px"><button class="btn outline" data-go="projects">See my projects ${I.right}</button></p></div></div>`;
 
@@ -140,10 +142,10 @@
       ${p.image && !p.demo ? `<div class="shot"><img src="${p.image.src}" alt="${p.image.alt}"></div>` : ""}
       <h2>Overview</h2><p>${p.overview}</p>
       <h2>My part</h2><p>${T(p.part)}</p>
-      <h2>Approach</h2><p>${T(p.approach)}</p>
+      ${opt("Approach", p.approach)}
       <h2>Result</h2><p>${T(p.result)}</p>
       ${p.link ? `<p><a href="${p.link.href}" target="_blank" rel="noopener">${p.link.label}</a> ${I.link}</p>` : ""}
-      <h2>Lessons</h2><p>${T(p.lessons)}</p>
+      ${opt("Lessons", p.lessons)}
       <h2>Skills shown here</h2><p class="lead" style="margin:0">Select a skill to see every project where I used it.</p>
       <div class="tags">${p.skills.map(s => tagBtn(s[0])).join("")}</div>
       ${p.demo ? `<h2>Interactive demo</h2><div id="dm" data-src="${p.demo.src}" data-lbl="${p.demo.label}">${emptyDemo(p)}</div>` : ""}

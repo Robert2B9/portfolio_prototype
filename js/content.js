@@ -17,8 +17,8 @@ window.PORTFOLIO = {
   person: {
     name: "Robert Sahlqvist",
     tagline: "MSc in Software Engineering and Technology from Chalmers (2024), now studying for an MSc in Interaction Design and Technology at Chalmers. Based in Gothenburg.",
-    overview: "TODO",
-    photo: null
+    overview: "I want to work in a team that builds software people actually use. I can contribute to both how something works and how it is to use.",
+    photo: { src: "images/robert.jpg", alt: "Portrait of Robert Sahlqvist in a dark suit, green tie and white student cap." }
   },
 
   /* Contact details are stored scrambled (reversed, then base64) so that bots
@@ -51,7 +51,7 @@ window.PORTFOLIO = {
     ["proofreading", "Proofreading"],
     ["organising", "Organising"],
     ["mentoring", "Mentoring"],
-    ["printing", "3D printing / parametric modelling", { extra: [["3D printing (Personal)", "i-printing", "TODO"]] }],
+    ["printing", "Rapid prototyping and functional design", { extra: [["3D printing (Personal)", "i-printing", "Designed functional 3D-printed parts together with Claude, an AI assistant"]] }],
     ["intl", "Working in international teams"],
     ["teamwork", "Teamwork in groups of 4 to 6"]
   ],
@@ -80,7 +80,7 @@ window.PORTFOLIO = {
       overview: "An AR glasses concept for autistic young adults. Interaction design methodology course.",
       part: "I helped with the LaTeX for the report, in the ACM format, using AI tools.",
       approach: "The group prototyped the concept as a paper sketch, a Figma UI, a cardboard mockup and a 3D-printed frame.",
-      result: "TODO",
+      result: "A written report on the concept, in the ACM format.",
       lessons: "TODO",
       skills: [
         ["latex", "Helped set up the report in the ACM format"],
@@ -138,7 +138,7 @@ window.PORTFOLIO = {
       overview: "Bachelor's thesis: A Classroom Compatible Megagame.",
       part: "I worked on the Java backend and implemented a polymorphic class hierarchy for solar systems.",
       approach: "A Java backend that used Spring to a modest degree.",
-      result: "TODO",
+      result: "Our bachelor's thesis report.",
       lessons: "TODO",
       skills: [
         ["java", "Wrote the class hierarchy for solar systems in the backend"],
@@ -151,7 +151,7 @@ window.PORTFOLIO = {
       overview: "A Västtrafik plugin for Home Assistant, written in Python. Software Evolution Project course.",
       part: "I built the trip functionality, cleaned up the Västtrafik trip output and prototyped some of the UI.",
       approach: "Python, as a plugin for Home Assistant.",
-      result: "TODO",
+      result: "A working plugin.",
       lessons: "TODO",
       skills: [
         ["python", "Built the trip functionality and cleaned up the trip data"],
@@ -164,7 +164,7 @@ window.PORTFOLIO = {
       overview: "Quality assurance and testing course.",
       part: "On my own, I analysed Flask, Scrapy and Tornado with SonarQube. In a group of four, I wrote parts Q2 and Q3 of a report on PIT mutation testing of Apache Commons CLI.",
       approach: "Static analysis with SonarQube and mutation testing with PIT.",
-      result: "TODO",
+      result: "The group's report on mutation testing.",
       lessons: "TODO",
       skills: [
         ["testing", "Analysed three projects with SonarQube and wrote two parts of the mutation testing report"],
@@ -202,19 +202,19 @@ window.PORTFOLIO = {
       overview: "The committee for the men's choir's yearly trip abroad.",
       part: "I found accommodation and booked train and plane tickets.",
       approach: "TODO",
-      result: "TODO",
+      result: "The trip went well.",
       lessons: "TODO",
       skills: [
         ["organising", "Found accommodation and booked trains and flights"]
       ]
     },
     {
-      id: "phadder", name: "Phadder (student mentor)", type: "Association", year: "2023", team: "TODO",
+      id: "phadder", name: "Phadder (student mentor)", type: "Association", year: "2023", team: "Mentor group",
       role: "Student mentor",
       overview: "Student mentor for new students on the IT programme during the introduction weeks.",
       part: "Our group was responsible for 8 to 10 new students. I showed them where to go and helped them understand university life.",
       approach: "TODO",
-      result: "TODO",
+      result: "It was a pleasant time, and I feel that people enjoyed my company.",
       lessons: "TODO",
       skills: [
         ["mentoring", "Helped 8 to 10 new students find their way in their first weeks"]
@@ -249,7 +249,7 @@ window.PORTFOLIO = {
     {
       name: "Foundation year (basår)", where: "Chalmers", when: "2018 to 2019",
       note: "Mostly, it gave me friends.",
-      skills: "TODO"
+      skills: [["", "Chemistry"], ["", "Maths"], ["", "Physics"]]
     },
     {
       name: "Chemical engineering, bachelor's programme (left after 1 year)", where: "Chalmers", when: "2017 to 2018",
@@ -272,19 +272,16 @@ window.PORTFOLIO = {
     { id: "plants", name: "Plants", text: "I grow plants in raised beds." },
     {
       id: "printing", name: "3D printing",
-      text: "Parametric modelling in OpenSCAD and 3D printing. Each project has its own folder with renders and photos.",
-      children: [
-        { id: "print-example", name: "Example project (placeholder)", text: "Placeholder until the 3D printing projects are added.", photos: [1, 2, 3].map(i => ({ kind: "Render", caption: "Progress step " + i + ". Placeholder." })) }
-      ]
+      text: "I design functional parts and 3D print them. The models are made in OpenSCAD together with Claude, an AI assistant, so they show rapid prototyping and functional design more than 3D modelling."
     },
     {
       id: "crafts", name: "Handcrafted items",
       text: "Woodworking, metalwork and antique restoration. I am a member of the T-RAX workshop at Chalmers. Each project has its own folder with progress photos.",
       children: [
         { id: "small-hammer", name: "Small cross peen hammer", text: "Making a new wooden handle for a hammer.",
-          photos: [{ kind: "Photo", src: "images/hammer-handle-1.jpg", caption: "The handle blank marked out in pencil, next to the hammer." }] },
-        { id: "big-hammer", name: "Big cross peen hammer", text: "Making a new wooden handle for a hammer.",
           photos: [{ kind: "Photo", src: "images/hammer-handle-2.jpg", caption: "The new handle fitted to the hammer head." }] },
+        { id: "big-hammer", name: "Big cross peen hammer", text: "Making a new wooden handle for a hammer.",
+          photos: [{ kind: "Photo", src: "images/hammer-handle-1.jpg", caption: "The handle blank marked out in pencil, next to the hammer." }] },
         { id: "axe-handle", name: "Axe handle", text: "Making a new wooden handle for an axe.",
           photos: [
             { kind: "Photo", src: "images/axe-handle-1.jpg", caption: "Shaping the handle with a drawknife." },
