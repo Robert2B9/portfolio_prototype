@@ -329,13 +329,6 @@ public void Previous()
           photos: [
             { kind: "Render", src: "images/rimfire-box-1.jpg", caption: "Open, with the plate pulled out three rows. It clicks at each row, and the notches along the edge show how many rows are open." },
             { kind: "Render", src: "images/rimfire-box-2.jpg", caption: "Closed. A tab on the lid blocks the plate, so it can't slide out while the box is shut." }
-          ] },
-        { id: "clicker-stand", name: "Stand for comparing filaments",
-          text: "A stand that holds three click switches printed in different filaments, to compare how they look and feel side by side. The switch itself is a fidget toy by kriswillcode.",
-          link: { label: "The original switch by kriswillcode (Printables)", href: "https://www.printables.com/model/883531-print-in-place-fidget-toggle-switch" },
-          photos: [
-            { kind: "Render", src: "images/clicker-stand-1.jpg", caption: "The stand, with one labelled place for each filament." },
-            { kind: "Render", src: "images/clicker-stand-2.jpg", caption: "The click switch that sits in the stand, seen from the open side. Design by kriswillcode, rebuilt by Claude under my direction." }
           ] }
       ]
     },
