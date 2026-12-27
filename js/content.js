@@ -153,6 +153,16 @@ window.PORTFOLIO = {
       approach: "TODO",
       result: "A working plugin that plans journeys with changes, shows how full the vehicles are, alerts you when your stop is coming up, and shows routes, nearby stops and the traffic situation.",
       lessons: "TODO",
+      code: {
+        caption: "From my part of the plugin: the arrival time for each leg of a trip with changes (Python, my first version from December 2023).",
+        text: `def get_eta_transfer(trip):
+    trip_eta_with_transfer = []
+    for x in range(len(trip)):
+        estTime = datetime.fromisoformat(trip[x]["estimatedArrivalTime"])
+        formatted_timestamp = estTime.strftime('%H:%M')
+        trip_eta_with_transfer.append(formatted_timestamp)
+    return trip_eta_with_transfer`
+      },
       skills: [
         ["python", "Built the trip functionality and cleaned up the trip data"],
         ["teamwork", "Team of 6"]
@@ -228,6 +238,7 @@ window.PORTFOLIO = {
       approach: "The clickable wireframe and this prototype were built with AI assistance, from my wireframes and direction.",
       result: "In progress.",
       lessons: "TODO",
+      image: { src: "images/portfolio.jpg", alt: "Screenshot of this portfolio's Projects page, a file explorer with a sidebar, a project list and a preview pane." },
       skills: [
         ["wireframing", "Drew the first wireframes in draw.io"],
         ["ia", "Decided the five main places and how skills link to projects"]
@@ -272,7 +283,28 @@ window.PORTFOLIO = {
     { id: "plants", name: "Plants", text: "I grow plants in raised beds." },
     {
       id: "printing", name: "3D printing",
-      text: "I design functional parts and 3D print them. The models are made in OpenSCAD together with Claude, an AI assistant, so they show rapid prototyping and functional design more than 3D modelling."
+      text: "I design functional parts and 3D print them. The models are made in OpenSCAD together with Claude, an AI assistant, so they show rapid prototyping and functional design more than 3D modelling.",
+      children: [
+        { id: "can-box", name: "Can box with hidden locks",
+          text: "A carrying box for six 33 cl cans, with two locks built into the front. There is also a version for four cans. The locks use a click mechanism adapted from an existing design, the PIP Fidget Switch.",
+          photos: [
+            { kind: "Render", src: "images/can-box-1.jpg", caption: "Closed and locked. Only the two knobs show; pushing them outwards, towards the open padlocks, unlocks the lid." },
+            { kind: "Render", src: "images/can-box-2.jpg", caption: "Open. The round grooves beside the cans leave room for your fingers when you lift one out." },
+            { kind: "Render", src: "images/can-box-3.jpg", caption: "The back, with a fold-down handle. Carried by the handle, the weight goes through the back wall and not through the lid or the locks." }
+          ] },
+        { id: "glue-box", name: "Box for a tube of superglue",
+          text: "A small box with a sliding lid and no screws or other hardware.",
+          photos: [
+            { kind: "Render", src: "images/glue-box-1.jpg", caption: "Closed. A springy finger in the lid clicks into place, so the lid stays shut." },
+            { kind: "Render", src: "images/glue-box-2.jpg", caption: "Half open. The lid slides in grooves along the side walls." }
+          ] },
+        { id: "clicker-stand", name: "Stand for comparing filaments",
+          text: "A stand that holds three click switches printed in different filaments, to compare how they look and feel side by side.",
+          photos: [
+            { kind: "Render", src: "images/clicker-stand-1.jpg", caption: "The stand, with one labelled place for each filament." },
+            { kind: "Render", src: "images/clicker-stand-2.jpg", caption: "The click switch that sits in the stand, seen from the open side. It is an existing design, the PIP Fidget Switch, rebuilt in OpenSCAD." }
+          ] }
+      ]
     },
     {
       id: "crafts", name: "Handcrafted items",

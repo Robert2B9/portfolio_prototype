@@ -53,6 +53,7 @@
   const SX = Object.fromEntries(D.skillList.map(([k, , o]) => [k, (o && o.extra) || []]));
   const uses = k => D.projects.filter(p => p.skills.some(s => s[0] === k));
   const proj = id => D.projects.find(p => p.id === id);
+  const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   /* Optional README section: left out completely while its text is still "TODO". */
   const opt = (h, v) => v && v !== "TODO" ? `<h2>${h}</h2><p>${v}</p>` : "";
   const meta = (l, v) => `<div><b>${l}</b>${T(v)}</div>`;
@@ -118,13 +119,13 @@
 
   function previewHTML(fresh) {
     const p = proj(pv);
-    if (!p) return `<aside class="prev" aria-label="Preview pane"><h2>Preview</h2><p class="hint">Point at a project, or move to it with the Tab key, to preview it here. Click a project to open its README.</p></aside>`;
+    if (!p) return `<aside class="prev" aria-label="Preview pane"><h2>Preview</h2><p class="hint">Point at a project, or move to it with the Tab key, to preview it here. Click a project to open it.</p></aside>`;
     return `<aside class="prev${fresh ? " fresh" : ""}" aria-label="Preview of ${p.name}">
       <div class="hd"><h2>${p.name}</h2><button class="ic" id="pvx" aria-label="Close preview">${I.x}</button></div>
-      <div class="pic">${p.image ? `<img src="${p.image.src}" alt="${p.image.alt}">` : `<div>${I.photo}<br>Image placeholder</div>`}</div>
+      ${p.image ? `<div class="pic"><img src="${p.image.src}" alt="${p.image.alt}"></div>` : p.code ? `<pre class="code thumb" aria-label="Part of the code">${esc(p.code.text)}</pre>` : ""}
       <div class="meta">${meta("Type", p.type)}${meta("Year", p.year)}${meta("Team", p.team)}</div>
       <p>${p.overview}</p><div class="tags">${p.skills.map(s => tagBtn(s[0])).join("")}</div>
-      <button class="btn" data-go="p-${p.id}">Open README ${I.right}</button></aside>`;
+      <button class="btn" data-go="p-${p.id}">Open project ${I.right}</button></aside>`;
   }
 
   V.projects = () => `<h1>Projects</h1>
@@ -158,6 +159,7 @@
       ${opt("Approach", p.approach)}
       <h2>Result</h2><p>${T(p.result)}</p>
       ${p.link ? `<p><a href="${p.link.href}" target="_blank" rel="noopener">${p.link.label}</a> ${I.link}</p>` : ""}
+      ${p.code ? `<h2>A piece of the code</h2><p>${p.code.caption}</p><pre class="code" tabindex="0" aria-label="Code example">${esc(p.code.text)}</pre>` : ""}
       ${opt("Lessons", p.lessons)}
       <h2>Skills shown here</h2><p class="lead" style="margin:0">Select a skill to see every project where I used it.</p>
       <div class="tags">${p.skills.map(s => tagBtn(s[0])).join("")}</div>
@@ -211,10 +213,11 @@
   function galleryView(x) {
     const real = !!x.photos;
     gallery = real ? x.photos : Array.from({ length: 6 }, (_, i) => ({ caption: `Photo ${i + 1}. Placeholder until photos are added.` }));
-    return `<h1>${x.name}</h1><p>${x.text}</p>${real ? `<p class="lead">Pictures in the order they were taken. Select one to view it larger.</p>` : `<p class="todo">Photos to be added.</p>`}
+    const render = real && gallery.every(p => p.kind === "Render");
+    return `<h1>${x.name}</h1><p>${x.text}</p>${real ? `<p class="lead">${render ? "Pictures of the 3D model." : "Pictures in the order they were taken."} Select one to view it larger.</p>` : `<p class="todo">Photos to be added.</p>`}
       <div class="grid">${gallery.map((p, i) => `<button class="tile" data-ph="${i}">
         <div class="pic">${p.src ? `<img src="${p.src}" alt="">` : I.photo}</div>
-        <small>${real ? `Step ${i + 1} <i>${p.kind || ""}</i>` : `Photo ${i + 1}`}</small></button>`).join("")}</div>`;
+        <small>${real ? `${render ? "View" : "Step"} ${i + 1} <i>${p.kind || ""}</i>` : `Photo ${i + 1}`}</small></button>`).join("")}</div>`;
   }
 
   const scoreView = () => `<b style="font-weight:600">Score.pdf</b><div class="docph">${I.file}<br>Score placeholder. The score pages will show here.</div>`;

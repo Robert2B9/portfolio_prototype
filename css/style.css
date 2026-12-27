@@ -144,6 +144,9 @@ td .nm svg { color: var(--mut); }
 .tag:hover { background: var(--chip); transform: translateY(-1px); }
 .tagx { padding: 4px 2px; font-size: 14px; color: var(--mut); }
 
+.code { background: var(--ph); color: var(--ink); border-radius: 8px; padding: 14px 16px; margin: 6px 0 14px; overflow-x: auto; font: 14px/1.55 ui-monospace, Consolas, Menlo, monospace; }
+.code.thumb { font-size: 12px; margin: 10px 0; overflow: hidden; padding: 12px; }
+
 /* ---------- README ---------- */
 .readme { max-width: 780px; }
 .file { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--mut); border: 1px solid var(--line); border-radius: 8px; padding: 3px 10px; margin-bottom: 14px; }
