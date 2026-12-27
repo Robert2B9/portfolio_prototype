@@ -148,10 +148,10 @@ window.PORTFOLIO = {
     {
       id: "vasttrafik", name: "Home Assistant Västtrafik plugin", type: "School", year: "2023", team: "6",
       role: "Built the trip functionality",
-      overview: "A Västtrafik plugin for Home Assistant, written in Python. Software Evolution Project course.",
-      part: "I built the trip functionality, cleaned up the Västtrafik trip output and prototyped some of the UI.",
-      approach: "Python, as a plugin for Home Assistant.",
-      result: "A working plugin.",
+      overview: "Västtrafik runs the public transport around Gothenburg, and Home Assistant is an open-source smart home system. We extended the existing plugin that connects them, written in Python. Software Evolution Project course.",
+      part: "I built the trip functionality: listing possible trips, reducing each trip to its useful details, estimating arrival times and finding the coordinates of the stops along the way. I also prototyped some of the UI.",
+      approach: "TODO",
+      result: "A working plugin that plans journeys with changes, shows how full the vehicles are, alerts you when your stop is coming up, and shows routes, nearby stops and the traffic situation.",
       lessons: "TODO",
       skills: [
         ["python", "Built the trip functionality and cleaned up the trip data"],
@@ -209,7 +209,7 @@ window.PORTFOLIO = {
       ]
     },
     {
-      id: "phadder", name: "Phadder (student mentor)", type: "Association", year: "2023", team: "Mentor group",
+      id: "phadder", name: "Phadder (student mentor)", type: "Association", year: "2023", team: "14 mentors",
       role: "Student mentor",
       overview: "Student mentor for new students on the IT programme during the introduction weeks.",
       part: "Our group was responsible for 8 to 10 new students. I showed them where to go and helped them understand university life.",
