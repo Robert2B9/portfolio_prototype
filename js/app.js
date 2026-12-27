@@ -396,4 +396,5 @@
   pane.addEventListener("scroll", track); addEventListener("scroll", track);
   addEventListener("hashchange", render);
   render();
+  nuthatch(pane, $("#perch"));
 })();

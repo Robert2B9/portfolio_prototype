@@ -10,6 +10,7 @@ Built with AI assistance from Robert's wireframes and direction.
 - `css/style.css`: all styling, including the mobile layout
 - `js/content.js`: all content and the links between skills, projects and education
 - `js/app.js`: builds each view from the content and handles navigation
+- `js/nuthatch.js`: the scrollbar in the content pane, a nuthatch that climbs a pole
 - `images/`, `demos/`: pictures and the Notice TuVe prototype (group Milky Way)
 
 Static site, no build step. Hosted with GitHub Pages.
