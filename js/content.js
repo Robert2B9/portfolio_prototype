@@ -113,6 +113,7 @@ window.PORTFOLIO = {
       approach: "C# with .NET MAUI and the MVVM pattern. I later refactored it into a separate domain library.",
       result: "The presentation went well.",
       lessons: "TODO",
+      link: { label: "The hackathon code on GitHub", href: "https://github.com/Robert2B9/HackChalmers2026" },
       code: {
         caption: "From the class that keeps track of which step of the recipe you are on (C#).",
         text: `public bool IsFirstStep
@@ -161,10 +162,23 @@ public void Previous()
       id: "megagame", name: "Bachelor's thesis: classroom megagame", type: "School", year: "2022", team: "6",
       role: "Java backend",
       overview: "Bachelor's thesis: A Classroom Compatible Megagame.",
-      part: "I worked on the Java backend and implemented a polymorphic class hierarchy for solar systems.",
+      part: "I worked on the Java backend and implemented a polymorphic class hierarchy for solar systems, with stars, black holes and planets. I also wrote the classes for the technology tree and for rolling dice, and a first version of a generator for random stars and planets.",
       approach: "A Java backend that used Spring to a modest degree.",
       result: "Our bachelor's thesis report.",
       lessons: "TODO",
+      code: {
+        caption: "From my part of the class hierarchy: a planet can have moons, as long as there is room for them in its orbits (Java).",
+        text: `public void addSatellite(Planetoid satellite) {
+    if (satellite.size >= this.size) {
+        throw new IllegalArgumentException("Satellite is too large");
+    }
+    if (satelliteWeight + satellite.size >= size){
+        throw new IllegalArgumentException("Satellite is either too large or the orbits are full");
+    }
+    this.satellites.add(satellite);
+    satelliteWeight += satellite.size;
+}`
+      },
       skills: [
         ["java", "Wrote the class hierarchy for solar systems in the backend"],
         ["teamwork", "Team of 6"]
@@ -207,10 +221,10 @@ public void Previous()
       ]
     },
     {
-      id: "agile", name: "Agile software project", type: "School", year: "2021", team: "About 5",
+      id: "agile", name: "Agile software project", type: "School", year: "2021", team: "7",
       role: "Built and tested the data visualisation",
-      overview: "An agile software project for a real client, a stockbroker firm.",
-      part: "I built and tested the visualisation that turned data into charts.",
+      overview: "An agile software project for a real client, a hedge fund that kept track of all its stocks in one Excel file. The goal was a web app with tags, filters, statistics and charts.",
+      part: "I worked on the charts that visualised the data, in JavaScript with React and D3. I built a bar chart, a distribution chart and the first version of the pie chart, which my teammates then developed further for the app.",
       approach: "TODO",
       result: "The team did not deliver anything very useful to the client. I include the project anyway, because it is part of the full picture.",
       lessons: "I like this type of work and would take the same part again.",
