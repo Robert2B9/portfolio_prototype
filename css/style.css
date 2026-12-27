@@ -40,8 +40,10 @@ td .nm svg:not(.fo) { margin: 0 3px; } /* same width as a folder, so names line 
 .fd { fill: var(--fold); stroke: var(--foldln); stroke-width: 9; }
 .fs { fill: #003e83; stroke: none; }
 /* Student cap in the same two colours as the other symbols: navy, and the folder colour as cut-out */
-.cw { fill: var(--fold); stroke: #003e83; stroke-width: 11; stroke-linejoin: round; }
+.cw { fill: var(--fold); stroke: #003e83; stroke-width: 10; stroke-linejoin: round; }
 .cy { fill: var(--fold); stroke: none; }
+.hl { stroke: var(--fold); stroke-width: 7; paint-order: stroke; }
+.hl2 { stroke: var(--fold); stroke-width: 4; }
 .ct { fill: none; stroke: #003e83; stroke-width: 9; }
 
 .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--cta); color: var(--oncta); padding: 8px 14px; border-radius: 8px; font-weight: 600; }
@@ -131,7 +133,7 @@ td .nm svg { color: var(--mut); }
 .prev .hint { color: var(--mut); font-size: 15px; margin: 6px 0 0; }
 .prev .pic { aspect-ratio: 16/10; border-radius: 8px; background: var(--ph); display: grid; place-items: center; color: var(--mut); margin: 10px 0; overflow: hidden; font-size: 13px; text-align: center; }
 .prev .pic img { width: 100%; height: 100%; object-fit: cover; }
-.prev h3 { margin: 0; font-size: 18px; font-weight: 600; flex: 1; }
+.prev h2 { margin: 0; font-size: 18px; font-weight: 600; flex: 1; }
 .prev .hd { display: flex; align-items: start; gap: 8px; }
 .meta { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0 0 16px; font-size: 15px; }
 .meta b { display: block; color: var(--mut); font-weight: 500; font-size: 13px; }
@@ -203,6 +205,12 @@ img.avatar { object-fit: cover; }
 @keyframes pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Narrow computer windows: no room for the preview pane next to the list ---------- */
+@media (max-width: 1240px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .prev { display: none; }
 }
 
 /* ---------- Mobile (responsive layout, approved 24 Dec 2026) ---------- */

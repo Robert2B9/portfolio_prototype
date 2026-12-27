@@ -38,7 +38,7 @@
   const folder = inner => `<svg class="i fo" viewBox="16 32 224 192" aria-hidden="true">${FOLD}${inner}</svg>`;
   Object.assign(I, {
     folder: folder(""),
-    me: folder('<g transform="translate(9,14) scale(.92)"><path class="fs" d="M62 207C62 191 92 184 130 184S198 191 198 207Z"/><path class="fs" d="M98 131C115 128 143 129 164 137C163 163 150 177 131 177S98 161 98 131Z"/><g transform="translate(20,10) scale(.84)"><path class="cw" d="M102 113C76 101 84 79 130 78C177 78 190 100 164 114Z"/><path class="fs" d="M96 109C116 102 148 102 167 109L168 122C178 126 186 132 188 140C164 131 128 126 97 131Z"/><circle class="cy" cx="134" cy="115" r="7.5"/><path class="ct" d="M97 115L77 141"/><path class="fs" d="M69 138H83L87 169H63Z"/></g></g>'),
+    me: folder('<g transform="translate(11,18) scale(.91)"><path class="fs" d="M56 211C58 193 82 187 106 182L130 206L156 182C178 187 202 193 204 211Z"/><path class="cw" d="M100 122V148C100 167 113 180 131 180S163 167 163 148V114Z"/><path class="fs" d="M96 148C107 151 113 160 123 158C129 155 135 155 141 158C151 159 156 150 167 145V150C166 172 151 185 131 185S97 172 96 150Z"/><path class="cw" d="M96 137C76 130 72 104 90 91C108 78 146 73 163 84C179 95 179 110 166 118Z"/><path class="fs hl2" d="M98 143C116 123 146 114 170 119C168 128 122 146 98 143Z"/><path class="fs" d="M90 127C104 107 140 97 172 106L174 119C149 113 118 121 97 142Z"/><circle class="cy" cx="121" cy="115" r="6.5"/><path class="ct" d="M94 134L87 166"/><path class="fs hl" d="M80 163H94L99 203H75Z"/></g>'),
     projects: folder('<g class="fs" transform="translate(64,78) scale(.5)"><path d="M152,112a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h32A8,8,0,0,1,152,112Zm80-40V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56H80V48a24,24,0,0,1,24-24h48a24,24,0,0,1,24,24v8h40A16,16,0,0,1,232,72ZM96,56h64V48a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8Zm120,57.61V72H40v41.61A184,184,0,0,0,128,136,184,184,0,0,0,216,113.61Z"/></g>'),
     skills: folder('<g class="fs" transform="translate(64,78) scale(.5)"><path d="M232,96a72,72,0,0,1-100.94,66L79,222.22c-.12.14-.26.29-.39.42a32,32,0,0,1-45.26-45.26c.14-.13.28-.27.43-.39L94,124.94a72.07,72.07,0,0,1,83.54-98.78,8,8,0,0,1,3.93,13.19L144,80l5.66,26.35L176,112l40.65-37.52a8,8,0,0,1,13.19,3.93A72.6,72.6,0,0,1,232,96Z"/></g>'),
     education: folder('<g transform="translate(13,18) scale(.9)"><path class="cw" d="M80 134C64 112 84 90 126 88C172 86 198 104 184 136Z"/><path class="fs" d="M74 129C104 118 156 118 190 132L189 157C154 143 108 143 77 153Z"/><path class="fs" d="M96 158C120 150 154 152 183 165C172 184 120 186 96 158Z"/><circle class="cy" cx="133" cy="134" r="8"/><path class="ct" d="M78 140L62 168"/><path class="fs" d="M54 162H70L76 205H47Z"/></g>'),
@@ -73,6 +73,8 @@
 
   /* ---------- State ---------- */
   let typeFilter = "All", skf = new Set(), pv = null, gallery = [], gi = 0, navCount = 0;
+  let current = null, forward = false; /* current route; true while following a link (not Back) */
+  const seen = {};                      /* route -> scroll position when it was last left */
 
   /* ---------- Address bar (breadcrumb) ---------- */
   function crumbs(list) {
@@ -116,9 +118,9 @@
 
   function previewHTML(fresh) {
     const p = proj(pv);
-    if (!p) return `<aside class="prev" aria-label="Preview pane"><h3>Preview</h3><p class="hint">Point at a project, or move to it with the Tab key, to preview it here. Click a project to open its README.</p></aside>`;
+    if (!p) return `<aside class="prev" aria-label="Preview pane"><h2>Preview</h2><p class="hint">Point at a project, or move to it with the Tab key, to preview it here. Click a project to open its README.</p></aside>`;
     return `<aside class="prev${fresh ? " fresh" : ""}" aria-label="Preview of ${p.name}">
-      <div class="hd"><h3>${p.name}</h3><button class="ic" id="pvx" aria-label="Close preview">${I.x}</button></div>
+      <div class="hd"><h2>${p.name}</h2><button class="ic" id="pvx" aria-label="Close preview">${I.x}</button></div>
       <div class="pic">${p.image ? `<img src="${p.image.src}" alt="${p.image.alt}">` : `<div>${I.photo}<br>Image placeholder</div>`}</div>
       <div class="meta">${meta("Type", p.type)}${meta("Year", p.year)}${meta("Team", p.team)}</div>
       <p>${p.overview}</p><div class="tags">${p.skills.map(s => tagBtn(s[0])).join("")}</div>
@@ -210,7 +212,7 @@
     const real = !!x.photos;
     gallery = real ? x.photos : Array.from({ length: 6 }, (_, i) => ({ caption: `Photo ${i + 1}. Placeholder until photos are added.` }));
     return `<h1>${x.name}</h1><p>${x.text}</p>${real ? `<p class="lead">Pictures in the order they were taken. Select one to view it larger.</p>` : `<p class="todo">Photos to be added.</p>`}
-      <div class="grid">${gallery.map((p, i) => `<button class="tile" data-ph="${i}" aria-label="Open ${real ? "step " + (i + 1) : "photo " + (i + 1)}">
+      <div class="grid">${gallery.map((p, i) => `<button class="tile" data-ph="${i}">
         <div class="pic">${p.src ? `<img src="${p.src}" alt="">` : I.photo}</div>
         <small>${real ? `Step ${i + 1} <i>${p.kind || ""}</i>` : `Photo ${i + 1}`}</small></button>`).join("")}</div>`;
   }
@@ -232,6 +234,7 @@
 
   /* ---------- Router ---------- */
   function render() {
+    if (current !== null) seen[current] = lastScroll;
     const r = location.hash.slice(1) || "about";
     const root = ["This portfolio", "about"];
     let sel = r, html, cr;
@@ -260,12 +263,21 @@
     nav.querySelectorAll("button").forEach(b => b.dataset.go === sel ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
     crumbs(cr);
     pane.innerHTML = `<div class="view-in">${html}</div>`;
-    pane.scrollTop = 0; window.scrollTo(0, 0);
     document.title = (cr[cr.length - 1][0] === D.person.name ? "" : cr[cr.length - 1][0] + " | ") + "Robert Sahlqvist, portfolio";
     if (r === "projects" || (sel === "projects" && !r.startsWith("p-"))) refreshProjects();
+
+    /* New page: start at the top. Back/forward: return to where the visitor was,
+       with keyboard focus on the row they opened. */
+    const back = !forward && seen[r];
+    pane.scrollTop = back ? back.pane : 0; window.scrollTo(0, back ? back.win : 0);
+    if (current !== null && current !== r) {
+      const row = back && pane.querySelector(`[data-go="${current}"]`);
+      (row || pane).focus({ preventScroll: true });
+    }
+    current = r; forward = false;
   }
 
-  const go = route => { navCount++; if (location.hash === "#" + route) render(); else location.hash = route; };
+  const go = route => { navCount++; forward = true;  if (location.hash === "#" + route) render(); else location.hash = route; };
   function filterBySkill(k) { skf = new Set([k]); typeFilter = "All"; pv = null; go("projects"); }
 
   /* ---------- Preview pane: hover (with a short delay) or keyboard focus ---------- */
@@ -338,7 +350,12 @@
     if (t.closest("#pvx")) { setPreview(null); return; }
     const sk = t.closest("[data-sk]"); if (sk) { filterBySkill(sk.dataset.sk); return; }
     const f = t.closest("[data-f]"); if (f) { $("#fview").innerHTML = f.dataset.f === "pdf" ? scoreView() : midiView(); return; }
-    const g = t.closest("[data-go]"); if (g && g.dataset.go !== "undefined") { closeContact(); go(g.dataset.go); return; }
+    const g = t.closest("[data-go]");
+    if (g && g.dataset.go !== "undefined") {
+      closeContact();
+      if (g.dataset.go === "projects" && nav.contains(g)) { skf.clear(); typeFilter = "All"; } /* sidebar = the full list */
+      go(g.dataset.go); return;
+    }
     const ph = t.closest("[data-ph]"); if (ph) { showPhoto(+ph.dataset.ph); return; }
     if (t.closest("#vp")) return showPhoto(gi - 1);
     if (t.closest("#vn")) return showPhoto(gi + 1);
@@ -370,6 +387,9 @@
 
   $("#mode").onclick = () => setPal(document.documentElement.dataset.pal === "dark" ? "light" : "dark");
   $("#back").onclick = () => { if (navCount > 0) { navCount--; history.back(); } else go("about"); };
+  let lastScroll = { pane: 0, win: 0 };
+  const track = () => { lastScroll = { pane: pane.scrollTop, win: scrollY }; };
+  pane.addEventListener("scroll", track); addEventListener("scroll", track);
   addEventListener("hashchange", render);
   render();
 })();
