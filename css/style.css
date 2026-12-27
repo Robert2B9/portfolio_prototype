@@ -39,10 +39,10 @@ td .nm svg.fo { width: 26px; height: 22px; }
 td .nm svg:not(.fo) { margin: 0 3px; } /* same width as a folder, so names line up */
 .fd { fill: var(--fold); stroke: var(--foldln); stroke-width: 9; }
 .fs { fill: #003e83; stroke: none; }
-.cw { fill: #fff; stroke: #0b1b33; stroke-width: 7; }
-.ck { fill: #0b1b33; stroke: none; }
-.cy { fill: #f2c230; stroke: none; }
-.ct { fill: none; stroke: #0b1b33; stroke-width: 7; }
+/* Student cap in the same two colours as the other symbols: navy, and the folder colour as cut-out */
+.cw { fill: var(--fold); stroke: #003e83; stroke-width: 11; stroke-linejoin: round; }
+.cy { fill: var(--fold); stroke: none; }
+.ct { fill: none; stroke: #003e83; stroke-width: 9; }
 
 .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--cta); color: var(--oncta); padding: 8px 14px; border-radius: 8px; font-weight: 600; }
 .skip:focus { top: 12px; }
