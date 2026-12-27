@@ -113,6 +113,31 @@ window.PORTFOLIO = {
       approach: "C# with .NET MAUI and the MVVM pattern. I later refactored it into a separate domain library.",
       result: "The presentation went well.",
       lessons: "TODO",
+      code: {
+        caption: "From the class that keeps track of which step of the recipe you are on (C#).",
+        text: `public bool IsFirstStep
+{
+    get { return CurrentStepIndex == 0; }
+}
+public bool IsLastStep
+{
+    get { return CurrentStepIndex == Recipe.Steps.Count - 1; }
+}
+public int StepNumber
+{
+    get { return CurrentStepIndex + 1; }
+}
+
+public void Next()
+{
+    if (!IsLastStep) CurrentStepIndex++;
+}
+
+public void Previous()
+{
+    if(!IsFirstStep) CurrentStepIndex--;
+}`
+      },
       skills: [
         ["csharp", "Wrote all the code for a step-by-step cooking app with timers"],
         ["ai-int", "Added recipe suggestions using Gemini"]
@@ -222,12 +247,12 @@ window.PORTFOLIO = {
       id: "phadder", name: "Phadder (student mentor)", type: "Association", year: "2023", team: "14 mentors",
       role: "Student mentor",
       overview: "Student mentor for new students on the IT programme during the introduction weeks.",
-      part: "Our group was responsible for 8 to 10 new students. I showed them where to go and helped them understand university life.",
+      part: "I was one of 14 mentors looking after a group of new students. I showed them where to go and helped them understand university life.",
       approach: "TODO",
       result: "It was a pleasant time, and I feel that people enjoyed my company.",
       lessons: "TODO",
       skills: [
-        ["mentoring", "Helped 8 to 10 new students find their way in their first weeks"]
+        ["mentoring", "Helped new students find their way in their first weeks"]
       ]
     },
     {
@@ -286,7 +311,8 @@ window.PORTFOLIO = {
       text: "I design functional parts and 3D print them. The models are made in OpenSCAD together with Claude, an AI assistant, so they show rapid prototyping and functional design more than 3D modelling.",
       children: [
         { id: "can-box", name: "Can box with hidden locks",
-          text: "A carrying box for six 33 cl cans, with two locks built into the front. There is also a version for four cans. The locks use a click mechanism adapted from an existing design, the PIP Fidget Switch.",
+          text: "A carrying box for six 33 cl cans, with two locks built into the front. There is also a version for four cans. The click switch inside the locks is not my design: it is a fidget toy by kriswillcode. The original model has about 220,000 triangles and crashed OpenSCAD, so Claude rebuilt it as a lighter model, under my direction and to my requirements.",
+          link: { label: "The original switch by kriswillcode (Printables)", href: "https://www.printables.com/model/883531-print-in-place-fidget-toggle-switch" },
           photos: [
             { kind: "Render", src: "images/can-box-1.jpg", caption: "Closed and locked. Only the two knobs show; pushing them outwards, towards the open padlocks, unlocks the lid." },
             { kind: "Render", src: "images/can-box-2.jpg", caption: "Open. The round grooves beside the cans leave room for your fingers when you lift one out." },
@@ -298,11 +324,18 @@ window.PORTFOLIO = {
             { kind: "Render", src: "images/glue-box-1.jpg", caption: "Closed. A springy finger in the lid clicks into place, so the lid stays shut." },
             { kind: "Render", src: "images/glue-box-2.jpg", caption: "Half open. The lid slides in grooves along the side walls." }
           ] },
+        { id: "rimfire-box", name: "Box for .22 LR cartridges",
+          text: "A storage box for .22 LR, the small calibre used by everyone from youth shooters to Olympic biathletes. I shot air rifle and .22 LR rifle myself in my early teens. The box holds 50 cartridges, and a sliding plate uncovers one row of five at a time.",
+          photos: [
+            { kind: "Render", src: "images/rimfire-box-1.jpg", caption: "Open, with the plate pulled out three rows. It clicks at each row, and the notches along the edge show how many rows are open." },
+            { kind: "Render", src: "images/rimfire-box-2.jpg", caption: "Closed. A tab on the lid blocks the plate, so it can't slide out while the box is shut." }
+          ] },
         { id: "clicker-stand", name: "Stand for comparing filaments",
-          text: "A stand that holds three click switches printed in different filaments, to compare how they look and feel side by side.",
+          text: "A stand that holds three click switches printed in different filaments, to compare how they look and feel side by side. The switch itself is a fidget toy by kriswillcode.",
+          link: { label: "The original switch by kriswillcode (Printables)", href: "https://www.printables.com/model/883531-print-in-place-fidget-toggle-switch" },
           photos: [
             { kind: "Render", src: "images/clicker-stand-1.jpg", caption: "The stand, with one labelled place for each filament." },
-            { kind: "Render", src: "images/clicker-stand-2.jpg", caption: "The click switch that sits in the stand, seen from the open side. It is an existing design, the PIP Fidget Switch, rebuilt in OpenSCAD." }
+            { kind: "Render", src: "images/clicker-stand-2.jpg", caption: "The click switch that sits in the stand, seen from the open side. Design by kriswillcode, rebuilt by Claude under my direction." }
           ] }
       ]
     },

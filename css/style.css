@@ -42,9 +42,12 @@ td .nm svg:not(.fo) { margin: 0 3px; } /* same width as a folder, so names line 
 /* Student cap in the same two colours as the other symbols: navy, and the folder colour as cut-out */
 .cw { fill: var(--fold); stroke: #003e83; stroke-width: 10; stroke-linejoin: round; }
 .cy { fill: var(--fold); stroke: none; }
+.so { stroke: #003e83; stroke-width: 4; stroke-linejoin: round; }
+/* Education icon: the black winter cap in dark mode, the white summer cap in light mode */
+html[data-pal=dark] .summer, html[data-pal=light] .winter { display: none; }
 .hl { stroke: var(--fold); stroke-width: 7; paint-order: stroke; }
 .hl2 { stroke: var(--fold); stroke-width: 4; }
-.ct { fill: none; stroke: #003e83; stroke-width: 9; }
+.ct { fill: none; stroke: #003e83; stroke-width: 7; stroke-linecap: round; }
 
 .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--cta); color: var(--oncta); padding: 8px 14px; border-radius: 8px; font-weight: 600; }
 .skip:focus { top: 12px; }
