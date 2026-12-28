@@ -333,6 +333,15 @@ public void Previous()
             { kind: "Render", src: "images/can-box-2.jpg", caption: "Open. The round grooves beside the cans leave room for your fingers when you lift one out." },
             { kind: "Render", src: "images/can-box-3.jpg", caption: "The back, with a fold-down handle. Carried by the handle, the weight goes through the back wall and not through the lid or the locks." }
           ] },
+        { id: "bottle-box", name: "Gift box for a whisky bottle",
+          text: "A gift box for a 35 cl whisky bottle, printed in two colours. The lid slides up in grooves and clicks shut. The greeting on the lid is a setting in the model, so each box can be made for a different person.",
+          turn: { dir: "images/turn/bottle-box", start: 3, alt: "3D model of the gift box standing up, brown with a gold floral pattern" },
+          photos: [
+            { kind: "Render", src: "images/bottle-box-1.jpg", caption: "Closed. The gold pattern is set into the brown so the surface is flat. The greeting and name are placeholders." },
+            { kind: "Render", src: "images/bottle-box-2.jpg", caption: "Half open. The lid slides up and out through the top." },
+            { kind: "Render", src: "images/bottle-box-3.jpg", caption: "Inside, without the lid. Two ribs are cut to the shape of the bottle, and a springy clip holds its neck so it stays in place when the box stands open." },
+            { kind: "Render", src: "images/bottle-box-4.jpg", caption: "The back, with its own pattern. The vines on the sides are separate panels, glued into recesses." }
+          ] },
         { id: "glue-box", name: "Box for a tube of superglue",
           text: "A small box with a sliding lid and no screws or other hardware.",
           turn: { dir: "images/turn/glue-box", start: 3, alt: "3D model of the glue box with its sliding lid half open" },
