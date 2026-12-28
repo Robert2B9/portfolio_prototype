@@ -329,6 +329,7 @@ public void Previous()
           link: { label: "The original switch by kriswillcode (Printables)", href: "https://www.printables.com/model/883531-print-in-place-fidget-toggle-switch" },
           turn: { dir: "images/turn/can-box", start: 3, alt: "3D model of the can box, open, with six compartments" },
           photos: [
+            { kind: "Photo", src: "images/can-box-photo.jpg", caption: "The printed box, in dark red and black. The two knobs on the front work the locks." },
             { kind: "Render", src: "images/can-box-1.jpg", caption: "Closed and locked. Only the two knobs show; pushing them outwards, towards the open padlocks, unlocks the lid." },
             { kind: "Render", src: "images/can-box-2.jpg", caption: "Open. The round grooves beside the cans leave room for your fingers when you lift one out." },
             { kind: "Render", src: "images/can-box-3.jpg", caption: "The back, with a fold-down handle. Carried by the handle, the weight goes through the back wall and not through the lid or the locks." }
@@ -353,6 +354,7 @@ public void Previous()
           text: "A storage box for .22 LR, the small calibre used by everyone from youth shooters to Olympic biathletes. I shot air rifle and .22 LR rifle myself in my early teens. The box holds 50 cartridges, and a sliding plate uncovers one row of five at a time.",
           turn: { dir: "images/turn/rimfire-box", start: 3, alt: "3D model of the .22 LR box, open, with the plate pulled out three rows" },
           photos: [
+            { kind: "Photo", src: "images/rimfire-box-photo.jpg", caption: "The printed box, closed. The lid turns on a metal rod along the back." },
             { kind: "Render", src: "images/rimfire-box-1.jpg", caption: "Open, with the plate pulled out three rows. It clicks at each row, and the notches along the edge show how many rows are open." },
             { kind: "Render", src: "images/rimfire-box-2.jpg", caption: "Closed. A tab on the lid blocks the plate, so it can't slide out while the box is shut." }
           ] }
@@ -363,14 +365,23 @@ public void Previous()
       text: "Woodworking, metalwork and antique restoration. I am a member of the T-RAX workshop at Chalmers. Each project has its own folder with progress photos.",
       children: [
         { id: "small-hammer", name: "Small cross peen hammer", text: "Making a new wooden handle for a hammer.",
-          photos: [{ kind: "Photo", src: "images/hammer-handle-2.jpg", caption: "The new handle fitted to the hammer head." }] },
+          photos: [
+            { kind: "Photo", src: "images/small-hammer-1.jpg", focus: "8%", caption: "The blank, cut to a rough shape along the pencil lines, next to the hammer head." },
+            { kind: "Photo", src: "images/small-hammer-2.jpg", focus: "0%", caption: "The corners rounded off, with the centre line still showing." },
+            { kind: "Photo", src: "images/small-hammer-3.jpg", focus: "4%", caption: "Smoothed and ready for the head." },
+            { kind: "Photo", src: "images/small-hammer-4.jpg", focus: "14%", caption: "The head on the handle." },
+            { kind: "Photo", src: "images/small-hammer-5.jpg", label: "Detail 1", focus: "80%", caption: "A slot sawn in the top of the handle, for the wedge that holds the head." },
+            { kind: "Photo", src: "images/small-hammer-6.jpg", label: "Detail 2", focus: "10%", caption: "The hammer head fitted, with the top of the handle sticking out above it." }
+          ] },
         { id: "big-hammer", name: "Big cross peen hammer", text: "Making a new wooden handle for a hammer.",
-          photos: [{ kind: "Photo", src: "images/hammer-handle-1.jpg", caption: "The handle blank marked out in pencil, next to the hammer." }] },
+          photos: [{ kind: "Photo", src: "images/hammer-handle-1.jpg", focus: "0%", caption: "The handle blank marked out in pencil, next to the hammer." }] },
         { id: "axe-handle", name: "Axe handle", text: "Making a new wooden handle for an axe.",
           photos: [
             { kind: "Photo", src: "images/axe-handle-1.jpg", caption: "Shaping the handle with a drawknife." },
             { kind: "Photo", src: "images/axe-handle-2.jpg", caption: "Refining the shape with a spokeshave." },
-            { kind: "Photo", src: "images/axe-handle-3.jpg", caption: "The axe head fitted on the new handle, with the wedge driven in." }
+            { kind: "Photo", src: "images/axe-handle-scraper.jpg", focus: "8%", caption: "The shaped handle on the shaving horse, next to a card scraper." },
+            { kind: "Photo", src: "images/axe-handle-3.jpg", focus: "85%", caption: "The axe head fitted on the new handle, with the wedge driven in." },
+            { kind: "Photo", src: "images/axe-handle-done.jpg", focus: "14%", caption: "The finished axe." }
           ] }
       ]
     },

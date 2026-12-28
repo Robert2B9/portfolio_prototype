@@ -215,16 +215,16 @@
   function galleryView(x) {
     const real = !!x.photos;
     gallery = real ? x.photos : Array.from({ length: 6 }, (_, i) => ({ caption: `Photo ${i + 1}. Placeholder until photos are added.` }));
-    const render = real && gallery.every(p => p.kind === "Render");
+    const render = real && (x.turn || gallery.every(p => p.kind === "Render")), photo = x.turn && gallery.some(p => p.kind === "Photo");
     const link = x.link ? `<p><a href="${x.link.href}" target="_blank" rel="noopener">${x.link.label}</a> ${I.link}</p>` : "";
     const turn = x.turn ? `<div class="turnbox"><div class="turn" id="turn" tabindex="0" role="slider" aria-label="Turn the 3D model" aria-valuemin="0" aria-valuemax="350"
         aria-valuenow="${x.turn.start * 10}" aria-valuetext="Turned ${x.turn.start * 10} degrees" data-dir="${x.turn.dir}" data-start="${x.turn.start}">
         <img src="${x.turn.dir}/${String(x.turn.start).padStart(2, "0")}.jpg" alt="${x.turn.alt}" width="960" height="600" draggable="false"><span class="hint">Drag to turn</span></div>
       <div class="turnctl"><button class="btn" data-turn="1">${I.back} Turn left</button><button class="btn" data-turn="-1">Turn right ${I.right}</button></div></div>` : "";
-    return `<h1>${x.name}</h1><p>${x.text}</p>${link}${turn}${real ? `<p class="lead">${render ? (x.turn ? "Still pictures of the 3D model." : "Pictures of the 3D model.") : "Pictures in the order they were taken."} Select one to view it larger.</p>` : `<p class="todo">Photos to be added.</p>`}
+    return `<h1>${x.name}</h1><p>${x.text}</p>${link}${turn}${real ? `<p class="lead">${render ? (photo ? "A photo of the printed box, and pictures of the 3D model." : x.turn ? "Still pictures of the 3D model." : "Pictures of the 3D model.") : "Pictures from the work."} Select one to view it larger.</p>` : `<p class="todo">Photos to be added.</p>`}
       <div class="grid">${gallery.map((p, i) => `<button class="tile" data-ph="${i}">
-        <div class="pic">${p.src ? `<img src="${p.src}" alt="">` : I.photo}</div>
-        <small>${real ? `${render ? "View" : "Step"} ${i + 1} <i>${p.kind || ""}</i>` : `Photo ${i + 1}`}</small></button>`).join("")}</div>`;
+        <div class="pic">${p.src ? `<img src="${p.src}" alt=""${p.focus ? ` style="object-position: 50% ${p.focus}"` : ""}>` : I.photo}</div>
+        <small>${real ? `${p.label || `${render ? "View" : "Step"} ${i + 1}`} <i>${p.kind || ""}</i>` : `Photo ${i + 1}`}</small></button>`).join("")}</div>`;
   }
 
   const scoreView = () => `<b style="font-weight:600">Score.pdf</b><div class="docph">${I.file}<br>Score placeholder. The score pages will show here.</div>`;
