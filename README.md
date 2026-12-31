@@ -13,6 +13,7 @@ Built with AI assistance from Robert's wireframes and direction.
 - `js/nuthatch.js`: the scrollbar in the content pane, a nuthatch that climbs a pole
 - `js/turntable.js`: turn a 3D model by dragging (36 pictures per model in `images/turn/`)
 - `js/splitter.js`: resize the preview pane on Projects
+- `js/skill-map.js`: the animated skill map on the landing page
 - `js/photo-gestures.js`: zoom and swipe in the photo viewer
 - `images/`, `demos/`: pictures and the Notice TuVe prototype (group Milky Way)
 

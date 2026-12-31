@@ -56,6 +56,15 @@ window.PORTFOLIO = {
     ["teamwork", "Teamwork in groups of 4 to 6"]
   ],
 
+  /* Skill map on the landing page: how the skills are grouped, and on which side.
+     A name instead of a skill id = a skill from `education` that has no project yet. */
+  skillGroups: [
+    { name: "Design", side: "left", skills: ["ia", "wireframing", "dsys", "ai-proto", "printing", "Interaction design methods", "Graphical interfaces"] },
+    { name: "Analysis and detail", side: "left", skills: ["research", "feasibility", "latex", "detail", "proofreading", "Requirements engineering"] },
+    { name: "Development", side: "right", skills: ["java", "csharp", "python", "ai-int", "dataviz", "testing", "Computer graphics", "Software engineering principles", "Security"] },
+    { name: "Working with others", side: "right", skills: ["intl", "teamwork", "mentoring", "organising", "Project management", "Scrum"] }
+  ],
+
   projects: [
     {
       id: "notice-tuve", name: "Notice TuVe", type: "School", year: "2026", team: "4, international",
@@ -285,16 +294,17 @@ public void Previous()
     }
   ],
 
-  /* Education. Skill chips: [skillId or "", label]. "" = no linked project, shown as grey text. */
+  /* Education. Skill chips: [skillId or "", label, course]. "" = no linked project, shown as grey text.
+     course = the course it comes from, where known (shown in the skill map). short = name used in the skill map. */
   education: [
     {
-      name: "MSc Interaction Design and Technology", where: "Chalmers", when: "Aug 2026 to present",
-      skills: [["", "Interaction design methods"], ["ai-proto", "AI-assisted prototyping"], ["wireframing", "Wireframing"], ["ia", "Information architecture"], ["", "Graphical interfaces"], ["", "Computer graphics"]]
+      name: "MSc Interaction Design and Technology", short: "MSc Interaction Design and Technology", where: "Chalmers", when: "Aug 2026 to present",
+      skills: [["", "Interaction design methods", "Interaction design methodology"], ["ai-proto", "AI-assisted prototyping"], ["wireframing", "Wireframing"], ["ia", "Information architecture"], ["", "Graphical interfaces", "Graphical Interfaces"], ["", "Computer graphics", "Computer Graphics"]]
     },
     {
-      name: "Civilingenjör, Information Technology; MSc Software Engineering and Technology (300 credits)", where: "Chalmers", when: "Autumn 2019 to May 2024 (degree dated 31 July 2024)",
+      name: "Civilingenjör, Information Technology; MSc Software Engineering and Technology (300 credits)", short: "MSc Software Engineering and Technology", where: "Chalmers", when: "Autumn 2019 to May 2024 (degree dated 31 July 2024)",
       note: "Top grade (5) in Software engineering principles for complex systems, and in Professional development for engineers and English.",
-      skills: [["java", "Java"], ["csharp", "C#"], ["python", "Python"], ["", "Software engineering principles"], ["testing", "Software testing"], ["", "Requirements engineering"], ["", "Security"], ["", "Project management"], ["", "Scrum"]]
+      skills: [["java", "Java"], ["csharp", "C#"], ["python", "Python"], ["", "Software engineering principles", "Software engineering principles for complex systems"], ["testing", "Software testing"], ["", "Requirements engineering"], ["", "Security"], ["", "Project management"], ["", "Scrum"]]
     },
     {
       name: "Foundation year (basår)", where: "Chalmers", when: "2018 to 2019",

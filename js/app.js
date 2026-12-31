@@ -94,7 +94,26 @@
   V.about = () => `<div class="prof">
     ${D.person.photo ? `<img class="avatar" src="${D.person.photo.src}" alt="${D.person.photo.alt}" width="170" height="170">` : `<div class="avatar" role="img" aria-label="Photo placeholder"><div>${I.photo}Photo placeholder</div></div>`}
     <div><h1>${D.person.name}</h1><p>${D.person.tagline}</p><p>${T(D.person.overview)}</p>
-    <p style="margin-top:20px"><button class="btn outline" data-go="projects">See my projects ${I.right}</button></p></div></div>`;
+    <p style="margin-top:20px"><button class="btn outline" data-go="projects">See my projects ${I.right}</button></p></div></div>${mapHTML()}`;
+
+  /* Skill map (js/skill-map.js). Skills with a project look and act like every other skill tag;
+     skills that only come from a course have a dashed outline and open Education. */
+  const learnedIn = k => D.education.flatMap(e => e.skills.filter(s => s[0] === k || (!s[0] && s[1] === k)).map(s => [e.short || e.name, s[2]]));
+  const nodeBtn = k => SN[k]
+    ? `<button class="tag" data-node="${k}" ${uses(k).length ? `data-sk="${k}"` : `data-go="${SX[k][0][1]}"`}>${SN[k]}</button>`
+    : `<button class="tag course" data-node="${k}" data-go="education">${k}</button>`;
+  const mapSide = side => `<div class="sm${side}">${D.skillGroups.filter(g => g.side === side).map(g =>
+    `<section class="smgroup"><h3>${g.name}</h3>${g.skills.map(nodeBtn).join("")}</section>`).join("")}</div>`;
+  const mapHTML = () => `<h2 class="smh">What I can do, and where I learned it</h2>
+    <div class="smwrap"><p class="lead smlead"><span class="mouse">Point at a skill to see where it comes from. Click it to open the projects.</span><span class="touch">Select a skill to open the projects where I used it.</span> Dashed skills come from courses and have no project here.</p><div class="smap" id="smap"><svg aria-hidden="true"></svg>${mapSide("left")}
+      <div class="smcard" aria-live="polite"><div class="smev"><b class="smt">Skills</b><p>${D.skillList.length} skills from ${D.projects.length} projects, and ${D.skillGroups.flatMap(g => g.skills).filter(k => !SN[k]).length} more from my courses.</p></div></div>
+      ${mapSide("right")}</div></div>`;
+  function evidenceHTML(k) {
+    const row = (l, r, how) => `<li><button class="lnk" data-go="${r}">${l}</button>${how ? `<span>${how}</span>` : ""}</li>`;
+    const work = uses(k).map(p => row(p.name, "p-" + p.id, p.skills.find(s => s[0] === k)[1])).concat((SX[k] || []).map(x => row(x[0], x[1], x[2])));
+    const study = learnedIn(k).map(([prog, course]) => row(prog, "education", course ? "Course: " + course : ""));
+    return `<b class="smt">${SN[k] || k}</b>${work.length ? `<h4>Used in</h4><ul>${work.join("")}</ul>` : ""}${study.length ? `<h4>Studied in</h4><ul>${study.join("")}</ul>` : ""}`;
+  }
 
   /* Projects: details view with filters and a preview pane */
   const shown = () => D.projects.filter(p =>
@@ -276,6 +295,7 @@
     pane.innerHTML = `<div class="view-in">${html}</div>`;
     document.title = (cr[cr.length - 1][0] === D.person.name ? "" : cr[cr.length - 1][0] + " | ") + "Robert Sahlqvist, portfolio";
     if (r === "projects" || (sel === "projects" && !r.startsWith("p-"))) refreshProjects();
+    if ($("#smap")) skillMap($("#smap"), evidenceHTML);
     if ($("#turn")) turntable($("#turn"), pane.querySelectorAll("[data-turn]"));
 
     /* New page: start at the top. Back/forward: return to where the visitor was,
