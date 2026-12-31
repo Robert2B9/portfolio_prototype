@@ -338,6 +338,7 @@ public void Previous()
           text: "A gift box for a 35 cl whisky bottle, printed in two colours. The lid slides up in grooves and clicks shut. The greeting on the lid is a setting in the model, so each box can be made for a different person.",
           turn: { dir: "images/turn/bottle-box", start: 3, alt: "3D model of the gift box standing up, brown with a gold floral pattern" },
           photos: [
+            { kind: "Photo", src: "images/bottle-box-photo.jpg", caption: "The top half of the printed box, in brown and gold. The two slots make a springy tab that clicks the lid shut." },
             { kind: "Render", src: "images/bottle-box-1.jpg", caption: "Closed. The gold pattern is set into the brown so the surface is flat. The greeting and name are placeholders." },
             { kind: "Render", src: "images/bottle-box-2.jpg", caption: "Half open. The lid slides up and out through the top." },
             { kind: "Render", src: "images/bottle-box-3.jpg", caption: "Inside, without the lid. Two ribs are cut to the shape of the bottle, and a springy clip holds its neck so it stays in place when the box stands open." },
