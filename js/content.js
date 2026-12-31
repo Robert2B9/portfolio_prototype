@@ -371,8 +371,7 @@ public void Previous()
             { kind: "Photo", src: "images/small-hammer-2.jpg", focus: "0%", caption: "The corners rounded off, with the centre line still showing." },
             { kind: "Photo", src: "images/small-hammer-3.jpg", focus: "4%", caption: "Smoothed and ready for the head." },
             { kind: "Photo", src: "images/small-hammer-4.jpg", focus: "14%", caption: "The head on the handle." },
-            { kind: "Photo", src: "images/small-hammer-5.jpg", label: "Detail 1", focus: "80%", caption: "A slot sawn in the top of the handle, for the wedge that holds the head." },
-            { kind: "Photo", src: "images/small-hammer-6.jpg", label: "Detail 2", focus: "10%", caption: "The hammer head fitted, with the top of the handle sticking out above it." }
+            { kind: "Photo", src: "images/small-hammer-5.jpg", label: "Detail", focus: "10%", caption: "The hammer head fitted, with the top of the handle sticking out above it." }
           ] },
         { id: "big-hammer", name: "Big cross peen hammer", text: "Making a new wooden handle for a hammer.",
           photos: [{ kind: "Photo", src: "images/hammer-handle-1.jpg", focus: "0%", caption: "The handle blank marked out in pencil, next to the hammer." }] },
@@ -380,6 +379,7 @@ public void Previous()
           photos: [
             { kind: "Photo", src: "images/axe-handle-1.jpg", caption: "Shaping the handle with a drawknife." },
             { kind: "Photo", src: "images/axe-handle-2.jpg", caption: "Refining the shape with a spokeshave." },
+            { kind: "Photo", src: "images/axe-handle-slot.jpg", focus: "80%", caption: "A slot sawn in the top of the handle, for the wedge that holds the axe head." },
             { kind: "Photo", src: "images/axe-handle-scraper.jpg", focus: "8%", caption: "The shaped handle on the shaving horse, next to a card scraper." },
             { kind: "Photo", src: "images/axe-handle-3.jpg", focus: "85%", caption: "The axe head fitted on the new handle, with the wedge driven in." },
             { kind: "Photo", src: "images/axe-handle-done.jpg", focus: "14%", caption: "The finished axe." }
