@@ -369,9 +369,9 @@ public void Previous()
           photos: [
             { kind: "Photo", src: "images/small-hammer-1.jpg", focus: "8%", caption: "The blank, cut to a rough shape along the pencil lines, next to the hammer head." },
             { kind: "Photo", src: "images/small-hammer-2.jpg", focus: "0%", caption: "The corners rounded off, with the centre line still showing." },
-            { kind: "Photo", src: "images/small-hammer-3.jpg", focus: "4%", caption: "Smoothed and ready for the head." },
-            { kind: "Photo", src: "images/small-hammer-4.jpg", focus: "14%", caption: "The head on the handle." },
-            { kind: "Photo", src: "images/small-hammer-5.jpg", label: "Detail", focus: "10%", caption: "The hammer head fitted, with the top of the handle sticking out above it." }
+            { kind: "Photo", src: "images/small-hammer-3.jpg", focus: "4%", caption: "Smoothed." },
+            { kind: "Photo", src: "images/small-hammer-4.jpg", focus: "10%", caption: "The head on the handle, while the handle was still thick." },
+            { kind: "Photo", src: "images/small-hammer-5.jpg", focus: "14%", caption: "Later, with the handle made much thinner." }
           ] },
         { id: "big-hammer", name: "Big cross peen hammer", text: "Making a new wooden handle for a hammer.",
           photos: [{ kind: "Photo", src: "images/hammer-handle-1.jpg", focus: "0%", caption: "The handle blank marked out in pencil, next to the hammer." }] },
