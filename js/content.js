@@ -306,7 +306,7 @@ public void Previous()
     "Interaction design methodology": "Design methods for user experience and aesthetics, with exercises and a group project.",
     "Graphical Interfaces": "Layout, interaction sequences, and look and feel, with a group project and an individual one.",
     "Computer Graphics": "Algorithms for 3D graphics, from real-time to photorealistic rendering, with labs.",
-    "Design and implementation of graphical interfaces": "Building an application for a specific user group and improving it through user tests, in a group.",
+    "Design and implementation of graphical interfaces": "Guidelines and common patterns for easy-to-use interfaces, and a group project building an application for a specific user group.",
     "Agile software project management": "Following a structured development process as a team, in a practical project.",
     "Software engineering principles for complex systems": "Modelling and building large software systems that exist in many variants.",
     "Testing, debugging and verification": "Unit tests, debugging, and formal specification and verification of programs.",
