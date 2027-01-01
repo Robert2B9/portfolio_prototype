@@ -111,7 +111,7 @@
   function evidenceHTML(k) {
     const row = (l, r, how) => `<li><button class="lnk" data-go="${r}">${l}</button>${how ? `<span>${how}</span>` : ""}</li>`;
     const work = uses(k).map(p => row(p.name, "p-" + p.id, p.skills.find(s => s[0] === k)[1])).concat((SX[k] || []).map(x => row(x[0], x[1], x[2])));
-    const study = learnedIn(k).map(([prog, course]) => row(prog, "education", course ? "Course: " + course : ""));
+    const study = learnedIn(k).map(([prog, course]) => row(prog, "education", [].concat(course || []).map(c => "Course: " + c).join("<br>")));
     return `<b class="smt">${SN[k] || k}</b>${work.length ? `<h4>Used in</h4><ul>${work.join("")}</ul>` : ""}${study.length ? `<h4>Studied in</h4><ul>${study.join("")}</ul>` : ""}`;
   }
 

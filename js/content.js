@@ -295,7 +295,7 @@ public void Previous()
   ],
 
   /* Education. Skill chips: [skillId or "", label, course]. "" = no linked project, shown as grey text.
-     course = the course it comes from, where known (shown in the skill map). short = name used in the skill map. */
+     course = the course (or list of courses) it comes from, where known (shown in the skill map). short = name used in the skill map. */
   education: [
     {
       name: "MSc Interaction Design and Technology", short: "MSc Interaction Design and Technology", where: "Chalmers", when: "Aug 2026 to present",
@@ -304,7 +304,7 @@ public void Previous()
     {
       name: "Civilingenjör, Information Technology; MSc Software Engineering and Technology (300 credits)", short: "MSc Software Engineering and Technology", where: "Chalmers", when: "Autumn 2019 to May 2024 (degree dated 31 July 2024)",
       note: "Top grade (5) in Software engineering principles for complex systems, and in Professional development for engineers and English.",
-      skills: [["java", "Java"], ["csharp", "C#"], ["python", "Python"], ["", "Software engineering principles", "Software engineering principles for complex systems"], ["testing", "Software testing"], ["", "Requirements engineering"], ["", "Security"], ["", "Project management"], ["", "Scrum"]]
+      skills: [["java", "Java"], ["csharp", "C#"], ["python", "Python"], ["", "Software engineering principles", "Software engineering principles for complex systems"], ["testing", "Software testing", ["Quality assurance and testing", "Testing, debugging and verification"]], ["", "Graphical interfaces", "Design and implementation of graphical interfaces"], ["", "Requirements engineering", "Advanced requirements engineering"], ["", "Security", "Computer security"], ["", "Project management", "Project management"], ["", "Scrum"]]
     },
     {
       name: "Foundation year (basår)", where: "Chalmers", when: "2018 to 2019",
