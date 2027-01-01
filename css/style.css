@@ -209,16 +209,20 @@ img.avatar { object-fit: cover; }
 .quick span { color: var(--mut); font-size: 14px; }
 
 /* ---------- Skill map (landing page) ----------
-   Narrow: grouped lists of skill tags. Wide enough (measured on the map itself, not the window): two columns
-   of skills with branches to a card in the middle. */
+   Three layouts by the width of the map itself (not the window): a tree in one column, two columns around a
+   small node, and two columns around a card. js/skill-map.js draws the branches. */
 .smh { margin-top: 36px; }
 .smlead { max-width: none; }
 .smlead .mouse { display: none; }
 .smwrap { container-type: inline-size; }
-.smgroup { margin: 0 0 20px; display: flex; flex-wrap: wrap; gap: 6px; }
+.smap { position: relative; }
+.smap > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.smroot { position: relative; display: inline-block; background: var(--win); color: var(--head); border: 2px solid var(--pole); border-radius: 999px; padding: 4px 16px; font-size: 16px; font-weight: 600; }
+.smgroup { margin: 14px 0 0 38px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.smgroup .tag { margin-left: 28px; text-align: left; line-height: 1.35; }
 .smgroup h3 { width: 100%; font-size: 15px; font-weight: 600; margin: 0 0 2px; color: var(--head); }
 .tag.course { border-style: dashed; border-color: var(--mut); color: var(--ink); }
-.smap svg, .smcard { display: none; }
+.smcard { display: none; }
 .smap svg:not(.i) path { fill: none; stroke: var(--pole); stroke-linecap: round; stroke-dasharray: 1; transition: stroke .2s; }
 .smap .trunk { stroke-width: 4; }
 .smap .twig { stroke-width: 1.6; }
@@ -233,19 +237,29 @@ img.avatar { object-fit: cover; }
 .smcard p { margin: 4px 0 0; font-size: 15px; }
 .smt { font-size: 18px; font-weight: 600; color: var(--head); line-height: 1.3; display: block; }
 .smev { animation: fade .2s ease-out; }
+@container (min-width: 520px) {
+  .smap { display: grid; grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr); align-items: center; }
+  .smroot { grid-column: 2; grid-row: 1; justify-self: center; }
+  .smleft { grid-column: 1; grid-row: 1; }
+  .smright { grid-column: 3; grid-row: 1; }
+  .smgroup { gap: 5px; margin: 0 0 18px; }
+  .smgroup:last-child { margin-bottom: 0; }
+  .smgroup .tag { margin-left: 0; min-height: 30px; padding: 3px 12px; }
+  .smleft .smgroup { align-items: flex-end; }
+  .smleft .smgroup h3, .smleft .smgroup .tag { text-align: right; }
+}
 @container (min-width: 800px) {
   .smlead .mouse { display: inline; }
   .smlead .touch { display: none; }
-  .smap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 34%) minmax(0, 1fr); column-gap: clamp(76px, 10cqw, 120px); align-items: center; }
-  .smap > svg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .smcard { display: block; position: relative; background: var(--win); border: 2px solid var(--pole); border-radius: 16px; padding: 16px 18px; }
-  .smgroup { flex-direction: column; flex-wrap: nowrap; gap: 5px; margin: 0 0 18px; align-items: flex-start; }
-  .smgroup:last-child { margin-bottom: 0; }
-  .smleft .smgroup { align-items: flex-end; }
-  .smleft .smgroup h3, .smleft .tag { text-align: right; }
-  .smright .tag { text-align: left; }
-  .smgroup .tag { min-height: 30px; padding: 3px 12px; line-height: 1.35; }
+  .smap { grid-template-columns: minmax(0, 1fr) minmax(240px, 34%) minmax(0, 1fr); column-gap: clamp(76px, 10cqw, 120px); }
+  .smroot { display: none; }
+  .smcard { display: block; grid-column: 2; grid-row: 1; position: relative; background: var(--win); border: 2px solid var(--pole); border-radius: 16px; padding: 16px 18px; }
 }
+.courses { margin-top: 8px; font-size: 14px; }
+.courses summary { cursor: pointer; color: var(--link); padding: 4px 0; }
+.courses dl { margin: 4px 0 8px; }
+.courses dt { font-weight: 500; margin-top: 8px; }
+.courses dd { margin: 0; color: var(--mut); }
 .grow .trunk { animation: grow .5s ease-out both; }
 .grow .twig { animation: grow .45s ease-out calc(.4s + var(--i) * 60ms) both; }
 .grow .tag { animation: appear .3s ease-out .55s both; }

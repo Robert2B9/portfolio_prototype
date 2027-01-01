@@ -53,16 +53,18 @@ window.PORTFOLIO = {
     ["mentoring", "Mentoring"],
     ["printing", "Rapid prototyping and functional design", { extra: [["3D printing (Personal)", "i-printing", "Designed functional 3D-printed parts together with Claude, an AI assistant"]] }],
     ["intl", "Working in international teams"],
-    ["teamwork", "Teamwork in groups of 4 to 6"]
+    ["teamwork", "Teamwork in groups of 4 to 7"],
+    ["scrum", "Scrum"],
+    ["gui", "Graphical interfaces"]
   ],
 
   /* Skill map on the landing page: how the skills are grouped, and on which side.
      A name instead of a skill id = a skill from `education` that has no project yet. */
   skillGroups: [
-    { name: "Design", side: "left", skills: ["ia", "wireframing", "dsys", "ai-proto", "printing", "Interaction design methods", "Graphical interfaces"] },
+    { name: "Design", side: "left", skills: ["ia", "wireframing", "dsys", "ai-proto", "printing", "gui", "Interaction design methods"] },
     { name: "Analysis and detail", side: "left", skills: ["research", "feasibility", "latex", "detail", "proofreading", "Requirements engineering"] },
     { name: "Development", side: "right", skills: ["java", "csharp", "python", "ai-int", "dataviz", "testing", "Computer graphics", "Software engineering principles", "Security"] },
-    { name: "Working with others", side: "right", skills: ["intl", "teamwork", "mentoring", "organising", "Project management", "Scrum"] }
+    { name: "Working with others", side: "right", skills: ["intl", "teamwork", "mentoring", "organising", "scrum", "Project management"] }
   ],
 
   projects: [
@@ -100,7 +102,7 @@ window.PORTFOLIO = {
     {
       id: "ai-planner", name: "AI planner (DAT595)", type: "School", year: "2026", team: "4, international",
       role: "Did all the prompting for the prototype",
-      overview: "An AI-based planner and calendar desktop app. DAT595 course, ongoing.",
+      overview: "An AI-based planner and calendar desktop app. Group project in the Graphical Interfaces course (DAT595), ongoing.",
       part: "I did all the prompting for the prototype, while we discussed as a group what to change. I built our group's design system into the prototype, in light and dark mode.",
       approach: "Paper sketches, then our own design system with light and dark modes, then the prototype.",
       result: "Ongoing.",
@@ -110,6 +112,7 @@ window.PORTFOLIO = {
       skills: [
         ["ai-proto", "Did all the prompting for the prototype, based on group discussions"],
         ["dsys", "Built our group's design system into the prototype, in light and dark mode"],
+        ["gui", "The group project in the course: the interface of a calendar and planner"],
         ["intl", "International team of 4"],
         ["teamwork", "Team of 4"]
       ]
@@ -238,7 +241,9 @@ public void Previous()
       result: "The team did not deliver anything very useful to the client. I include the project anyway, because it is part of the full picture.",
       lessons: "I like this type of work and would take the same part again.",
       skills: [
-        ["dataviz", "Built and tested the charts that visualised the data"]
+        ["dataviz", "Built and tested the charts that visualised the data"],
+        ["scrum", "Our team worked with Scrum. We used it in most courses after this one too"],
+        ["teamwork", "Team of 7"]
       ]
     },
     {
@@ -289,22 +294,39 @@ public void Previous()
       image: { src: "images/portfolio.jpg", alt: "Screenshot of this portfolio's Projects page, a file explorer with a sidebar, a project list and a preview pane." },
       skills: [
         ["wireframing", "Drew the first wireframes in draw.io"],
-        ["ia", "Decided the five main places and how skills link to projects"]
+        ["ia", "Decided the five main places and how skills link to projects"],
+        ["gui", "The individual project in the course: this website"]
       ]
     }
   ],
+
+  /* What the courses behind the skills cover, in short, based on Chalmers' public course syllabi.
+     They describe the course, not what Robert did in it. */
+  courses: {
+    "Interaction design methodology": "Design methods for user experience and aesthetics, with exercises and a group project.",
+    "Graphical Interfaces": "Layout, interaction sequences, and look and feel, with a group project and an individual one.",
+    "Computer Graphics": "Algorithms for 3D graphics, from real-time to photorealistic rendering, with labs.",
+    "Design and implementation of graphical interfaces": "Building an application for a specific user group and improving it through user tests, in a group.",
+    "Agile software project management": "Following a structured development process as a team, in a practical project.",
+    "Software engineering principles for complex systems": "Modelling and building large software systems that exist in many variants.",
+    "Testing, debugging and verification": "Unit tests, debugging, and formal specification and verification of programs.",
+    "Quality assurance and testing": "Software quality and metrics, test planning, and automated testing.",
+    "Advanced requirements engineering": "Finding, negotiating, documenting and checking requirements, and handling changes to them.",
+    "Project management": "Organising, leading, planning and controlling projects in technology companies.",
+    "Computer security": "Threats and protection: access control, cryptography, network security and risk analysis, with labs."
+  },
 
   /* Education. Skill chips: [skillId or "", label, course]. "" = no linked project, shown as grey text.
      course = the course (or list of courses) it comes from, where known (shown in the skill map). short = name used in the skill map. */
   education: [
     {
       name: "MSc Interaction Design and Technology", short: "MSc Interaction Design and Technology", where: "Chalmers", when: "Aug 2026 to present",
-      skills: [["", "Interaction design methods", "Interaction design methodology"], ["ai-proto", "AI-assisted prototyping"], ["wireframing", "Wireframing"], ["ia", "Information architecture"], ["", "Graphical interfaces", "Graphical Interfaces"], ["", "Computer graphics", "Computer Graphics"]]
+      skills: [["", "Interaction design methods", "Interaction design methodology"], ["ai-proto", "AI-assisted prototyping"], ["wireframing", "Wireframing"], ["ia", "Information architecture"], ["gui", "Graphical interfaces", "Graphical Interfaces"], ["", "Computer graphics", "Computer Graphics"]]
     },
     {
       name: "Civilingenjör, Information Technology; MSc Software Engineering and Technology (300 credits)", short: "MSc Software Engineering and Technology", where: "Chalmers", when: "Autumn 2019 to May 2024 (degree dated 31 July 2024)",
       note: "Top grade (5) in Software engineering principles for complex systems, and in Professional development for engineers and English.",
-      skills: [["java", "Java"], ["csharp", "C#"], ["python", "Python"], ["", "Software engineering principles", "Software engineering principles for complex systems"], ["testing", "Software testing", ["Quality assurance and testing", "Testing, debugging and verification"]], ["", "Graphical interfaces", "Design and implementation of graphical interfaces"], ["", "Requirements engineering", "Advanced requirements engineering"], ["", "Security", "Computer security"], ["", "Project management", "Project management"], ["", "Scrum"]]
+      skills: [["java", "Java"], ["csharp", "C#"], ["python", "Python"], ["", "Software engineering principles", "Software engineering principles for complex systems"], ["testing", "Software testing", ["Quality assurance and testing", "Testing, debugging and verification"]], ["gui", "Graphical interfaces", "Design and implementation of graphical interfaces"], ["", "Requirements engineering", "Advanced requirements engineering"], ["", "Security", "Computer security"], ["", "Project management", "Project management"], ["scrum", "Scrum", "Agile software project management"]]
     },
     {
       name: "Foundation year (basår)", where: "Chalmers", when: "2018 to 2019",
@@ -429,7 +451,7 @@ public void Previous()
       id: "team", name: "How I work in a team",
       blocks: [
         { p: ["I take on what I'm best at, or what the group needs from me. I'm a better proofreader than writer, and I'm often the one who works with AI tools: I built the interactive prototype for Notice TuVe, helped with the LaTeX for the AR glasses report, and did all the prompting for the AI planner prototype while we discussed as a group what to change."], links: [["Notice TuVe", "p-notice-tuve"], ["AR glasses concept", "p-ar-glasses"], ["AI planner", "p-ai-planner"]] },
-        { p: ["Disagreements in my teams have been rare and friendly. When there has been friction, it was usually because I had missed something. I owned it and made sure it didn't happen again."] },
+        { p: ["Disagreements in my teams have been rare and friendly. When there has been friction, it was usually because I had missed something. I owned it and made sure it didn't happen again.", "One example of a disagreement is Notice TuVe. I was critical of the posting machine and the paper scanner in our early concept from the start. During planning, the whole group agreed to drop them."], links: [["Notice TuVe", "p-notice-tuve"]] },
         { p: ["When I take on a task, people can count on it getting done."], links: [["Choir songbooks", "p-songbook"]] }
       ]
     },

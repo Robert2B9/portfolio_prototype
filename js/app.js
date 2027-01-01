@@ -105,14 +105,14 @@
   const mapSide = side => `<div class="sm${side}">${D.skillGroups.filter(g => g.side === side).map(g =>
     `<section class="smgroup"><h3>${g.name}</h3>${g.skills.map(nodeBtn).join("")}</section>`).join("")}</div>`;
   const mapHTML = () => `<h2 class="smh">What I can do, and where I learned it</h2>
-    <div class="smwrap"><p class="lead smlead"><span class="mouse">Point at a skill to see where it comes from. Click it to open the projects.</span><span class="touch">Select a skill to open the projects where I used it.</span> Dashed skills come from courses and have no project here.</p><div class="smap" id="smap"><svg aria-hidden="true"></svg>${mapSide("left")}
+    <div class="smwrap"><p class="lead smlead"><span class="mouse">Point at a skill to see where it comes from. Click it to open the projects.</span><span class="touch">Select a skill to open the projects where I used it.</span> Dashed skills come from courses and have no project here.</p><div class="smap" id="smap"><svg aria-hidden="true"></svg><b class="smroot" aria-hidden="true">Skills</b>${mapSide("left")}
       <div class="smcard" aria-live="polite"><div class="smev"><b class="smt">Skills</b><p>${D.skillList.length} skills from ${D.projects.length} projects, and ${D.skillGroups.flatMap(g => g.skills).filter(k => !SN[k]).length} more from my courses.</p></div></div>
       ${mapSide("right")}</div></div>`;
   function evidenceHTML(k) {
     const row = (l, r, how) => `<li><button class="lnk" data-go="${r}">${l}</button>${how ? `<span>${how}</span>` : ""}</li>`;
     const work = uses(k).map(p => row(p.name, "p-" + p.id, p.skills.find(s => s[0] === k)[1])).concat((SX[k] || []).map(x => row(x[0], x[1], x[2])));
-    const study = learnedIn(k).map(([prog, course]) => row(prog, "education", [].concat(course || []).map(c => "Course: " + c).join("<br>")));
-    return `<b class="smt">${SN[k] || k}</b>${work.length ? `<h4>Used in</h4><ul>${work.join("")}</ul>` : ""}${study.length ? `<h4>Studied in</h4><ul>${study.join("")}</ul>` : ""}`;
+    const study = learnedIn(k).flatMap(([prog, course]) => course ? [].concat(course).map(c => row(c, "education", D.courses[c])) : [row(prog, "education", "")]);
+    return `<b class="smt">${SN[k] || k}</b>${work.length ? `<h4>Used in</h4><ul>${work.join("")}</ul>` : ""}${study.length ? `<h4>Courses</h4><ul>${study.join("")}</ul>` : ""}`;
   }
 
   /* Projects: details view with filters and a preview pane */
@@ -205,9 +205,13 @@
     <tr class="row" tabindex="0" data-go="experience"><td class="c-name"><span class="nm">${I.folder}Experience</span><span class="chev">${I.right}</span></td><td class="c-meta">Folder</td><td class="c-last">${D.experience.length} entries</td></tr>
     </tbody></table>`;
 
+  const courseList = e => {
+    const list = [...new Set(e.skills.flatMap(s => s[2] || []))];
+    return list.length ? `<details class="courses"><summary>${list.length} courses behind these skills</summary><dl>${list.map(c => `<dt>${c}</dt><dd>${D.courses[c]}</dd>`).join("")}</dl></details>` : "";
+  };
   V.education = () => `<h1>Education</h1><p class="lead">Each programme lists the key skills I gained there. Outlined skills open the projects where I used them; grey ones have no project linked.</p>
     <table><thead><tr><th style="width:36%">Programme</th><th>Where</th><th style="width:18%">When</th><th style="width:34%">Skills gained</th></tr></thead><tbody>
-    ${D.education.map(e => `<tr class="card"><td class="c-name"><b style="font-weight:600">${e.name}</b>${e.note ? `<br><span class="lead" style="font-size:14px">${e.note}</span>` : ""}</td>
+    ${D.education.map(e => `<tr class="card"><td class="c-name"><b style="font-weight:600">${e.name}</b>${e.note ? `<br><span class="lead" style="font-size:14px">${e.note}</span>` : ""}${courseList(e)}</td>
       <td data-label="Where">${e.where}</td><td data-label="When">${e.when}</td>
       <td><div class="tags" style="margin:4px 0 0">${Array.isArray(e.skills) ? e.skills.map(([k, l]) => k ? `<button class="tag" data-sk="${k}">${l}</button>` : `<span class="tagx">${l}</span>`).join("") : T(e.skills)}</div></td></tr>`).join("")}
     </tbody></table>`;
